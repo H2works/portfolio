@@ -1,17 +1,27 @@
-import MainLayout from '@/components/MainLayout';
 import Link from 'next/link';
+import CorporateLayout from '@/components/corporate/CorporateLayout';
 
 export default function NotFound() {
   return (
-    <MainLayout darkMode={false} colorModifier="dark">
-      <h1 className="display-1 fw-bold">Uuuups, something is broken...</h1>
-      <p className="lead">The page you are looking for doesn't exist or has been moved.</p>
-      <Link href="/" className="btn btn-dark btn-xl shadow me-1 mb-5">
-        Go home!
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-arrow-right ms-2" viewBox="0 0 16 16">
-          <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
-        </svg>
-      </Link>
-    </MainLayout>
+    <CorporateLayout activePath="/">
+      <section className="corp-section is-surface">
+        <div className="corp-container">
+          <div style={{ maxWidth: '38rem' }}>
+            <h1 className="corp-hero-title">ページが見つかりません</h1>
+            <p className="corp-hero-lead">
+              お探しのページは移動または削除された可能性があります。URLをご確認いただくか、トップページ・サービスページよりご覧ください。
+            </p>
+            <div className="d-flex flex-wrap gap-3">
+              <Link href="/" className="corp-btn corp-btn-primary">
+                トップページへ戻る
+              </Link>
+              <Link href="/web" className="corp-btn corp-btn-ghost" style={{ backgroundColor: '#ffffff' }}>
+                Web静的化LPを見る
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </CorporateLayout>
   );
 }

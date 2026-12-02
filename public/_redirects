@@ -1,2 +1,7 @@
-/blog /web/blog 301
-/blog/:slug /web/blog/:slug 301
+/blog / 301
+/blog/:slug / 301
+/aboutme /#company 301
+/contact /#contact 301
+/imprint /legal 301
+/web/blog / 301
+/web/blog/:slug / 301

@@ -1,6 +1,6 @@
 export function MigrationIllustration() {
   return (
-    <div className="migration-visual" aria-hidden="true">
+    <div className="migration-visual" data-ui="true" aria-hidden="true">
       <svg viewBox="0 0 560 430" role="presentation">
         <defs>
           <linearGradient id="migrationGlow" x1="0" y1="0" x2="1" y2="1">

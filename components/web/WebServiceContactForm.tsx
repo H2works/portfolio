@@ -200,7 +200,7 @@ export default function WebServiceContactForm() {
               disabled={isLoading}
             />
             <label className="form-check-label small text-secondary" htmlFor="privacyAgreed">
-              <a href="/imprint" target="_blank" rel="noopener noreferrer" className="text-decoration-underline link-secondary">利用規約</a> および個人情報の取り扱いに同意します。
+              お問い合わせへの回答・連絡のため、ご入力内容の取り扱いに同意します。
             </label>
           </div>
         </div>

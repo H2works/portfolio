@@ -1,141 +1,104 @@
-// Web制作サービスLP専用スタイル (UI/UXデザイン原則: 絵文字厳禁、洗練されたカードデザイン、モダンタイポグラフィ)
+// Web制作サービスLP専用スタイル (Corporate Design System 準拠)
 
 .web-service-lp {
-  color: #1e293b;
+  color: var(--corp-ink, #0f172a);
   background-color: #ffffff;
-  font-family: var(--bs-font-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-family: inherit;
   line-height: 1.75;
   font-size: 1rem;
   overflow-x: hidden;
   width: 100%;
 
-  // カラー定義
   $primary-color: #2563eb;
   $primary-dark: #1d4ed8;
   $dark-color: #0f172a;
   $slate-color: #334155;
-  $muted-color: #64748b;
+  $muted-color: #475569;
   $light-bg: #f8fafc;
+  $surface-alt: #f1f5f9;
   $border-color: #e2e8f0;
 
-  // ボタンの丸み（ユーザー要望：丸みを帯びたスタイル）
   .btn {
-    border-radius: 8px;
-    transition: all 0.2s ease;
+    border-radius: 4px;
+    transition: background-color 0.18s ease, transform 0.18s ease;
 
     &:hover {
       transform: translateY(-1px);
     }
   }
 
-  // スティッキーヘッダー
-  .lp-header {
-    position: sticky;
-    top: 0;
-    z-index: 1030;
-    background-color: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid $border-color;
-    transition: all 0.2s ease;
+  // ページ内目次アンカーバー
+  .lp-anchor-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    padding: 0.75rem;
+    background-color: $light-bg;
+    border-radius: 4px;
 
-    .brand-link {
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-      color: $dark-color;
-      text-decoration: none;
-
-      &:hover {
-        opacity: 0.8;
-      }
-    }
-
-    .nav-link {
-      font-size: 0.925rem;
-      font-weight: 500;
-      color: $slate-color;
-      padding: 0.5rem 0.85rem;
-      transition: color 0.15s ease;
-
-      &:hover {
-        color: $primary-color;
-      }
-    }
-
-    .btn-header-cta {
-      background-color: $dark-color;
-      color: #ffffff;
+    a {
       font-size: 0.875rem;
       font-weight: 600;
-      padding: 0.5rem 1.15rem;
-      border-radius: 8px;
-      transition: all 0.15s ease;
+      color: $slate-color;
       text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, color 0.15s ease;
 
       &:hover {
-        background-color: $primary-color;
-        color: #ffffff;
+        background-color: #ffffff;
+        color: $primary-color;
       }
     }
   }
 
   // ヒーローセクション
   .hero-section {
-    padding: 5.5rem 0 4.5rem;
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(3rem, 5vw, 4rem);
     background-color: #ffffff;
-    border-bottom: 1px solid $border-color;
 
     .hero-title {
-      font-size: 2.1rem;
+      font-size: clamp(1.9rem, 4vw, 3.25rem);
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.2;
       letter-spacing: -0.03em;
       color: $dark-color;
-      margin-bottom: 1.5rem;
-
-      @media (min-width: 768px) {
-        font-size: 2.85rem;
-      }
-
-      .text-highlight {
-        color: $primary-color;
-        display: block;
-      }
+      margin-bottom: 1.35rem;
+      text-wrap: balance;
     }
 
     .hero-lead {
-      font-size: 1.05rem;
+      font-size: 1.0625rem;
       color: $slate-color;
-      line-height: 1.85;
-      max-width: 44rem;
+      line-height: 1.8;
+      max-width: 40rem;
       margin-bottom: 2rem;
     }
 
     .hero-cta-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
       align-items: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.75rem;
     }
 
     .hero-guarantees {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.5rem;
-      border-top: 1px solid $border-color;
-      padding-top: 1.75rem;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.75rem;
 
       .guarantee-item {
         display: inline-flex;
         align-items: center;
         font-size: 0.9375rem;
-        font-weight: 600;
-        color: $slate-color;
-
-        svg {
-          flex-shrink: 0;
-        }
+        font-weight: 700;
+        color: $dark-color;
+        background-color: $light-bg;
+        padding: 0.55rem 0.95rem;
+        border-radius: 4px;
       }
     }
   }
@@ -152,69 +115,41 @@
     }
   }
 
-  @media (max-width: 767.98px) {
-    .hero-section {
-      padding-top: 3.5rem;
-
-      .hero-title {
-        font-size: 1.85rem;
-      }
-    }
-
-    .migration-visual {
-      max-width: 460px;
-    }
-  }
-
   // セクション共通
   .section-padding {
-    padding: 5.5rem 0;
-
-    @media (max-width: 767.98px) {
-      padding: 4rem 0;
-    }
+    padding: clamp(4rem, 7vw, 6rem) 0;
   }
 
   .section-header {
-    text-align: center;
     max-width: 46rem;
-    margin: 0 auto 3.5rem;
+    margin-bottom: clamp(2.5rem, 4vw, 3.25rem);
 
     .section-title {
-      font-size: 1.875rem;
+      font-size: clamp(1.65rem, 2.9vw, 2.25rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
       color: $dark-color;
-      margin-bottom: 1rem;
-
-      @media (min-width: 768px) {
-        font-size: 2.25rem;
-      }
+      margin-bottom: 0.85rem;
+      text-wrap: balance;
     }
 
     .section-subtitle {
       font-size: 1rem;
       color: $muted-color;
-      line-height: 1.7;
+      line-height: 1.75;
     }
   }
 
-  // お悩みセクション（洗練されたモダンカード）
+  // お悩みセクション
   .problem-section {
     background-color: $light-bg;
-    border-bottom: 1px solid $border-color;
 
     .problem-card {
       background-color: #ffffff;
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 1.75rem;
       height: 100%;
-      border: 1px solid $border-color;
-      transition: transform 0.15s ease;
-
-      &:hover {
-        transform: translateY(-2px);
-      }
 
       .problem-heading {
         font-size: 1.1rem;
@@ -226,7 +161,7 @@
       .problem-text {
         font-size: 0.9375rem;
         color: $slate-color;
-        line-height: 1.65;
+        line-height: 1.7;
         margin: 0;
       }
     }
@@ -234,9 +169,8 @@
     .solution-banner {
       background-color: $dark-color;
       color: #ffffff;
-      border-radius: 12px;
-      padding: 2.75rem 2.5rem;
-      text-align: center;
+      border-radius: 4px;
+      padding: clamp(2rem, 4vw, 2.75rem);
 
       .solution-title {
         font-size: 1.35rem;
@@ -247,53 +181,50 @@
 
       .solution-desc {
         color: #cbd5e1;
-        font-size: 0.975rem;
+        font-size: 1rem;
         margin: 0;
-        line-height: 1.7;
-        max-width: 44rem;
-        margin-inline: auto;
+        line-height: 1.75;
+        max-width: 48rem;
       }
     }
   }
 
-  // なぜ静的HTMLが安全なのか（仕組み解説セクション）
+  // なぜ静的HTMLが安全なのか
   .mechanism-section {
     background-color: #ffffff;
-    border-bottom: 1px solid $border-color;
 
     .mechanism-box {
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 2.25rem 2rem;
       height: 100%;
-      border: 1px solid $border-color;
 
       &.danger-side {
-        background-color: #fff7ed;
-        border-color: #fed7aa;
+        background-color: $light-bg;
+        border-top: 4px solid #c2410c;
 
         .mechanism-badge {
-          color: #c2410c;
+          color: #9a3412;
         }
       }
 
       &.safe-side {
-        background-color: #f0fdf4;
-        border-color: #bbf7d0;
+        background-color: #eff6ff;
+        border-top: 4px solid $primary-color;
 
         .mechanism-badge {
-          color: #15803d;
+          color: $primary-dark;
         }
       }
 
       .mechanism-badge {
-        font-size: 0.875rem;
+        font-size: 0.9375rem;
         font-weight: 700;
-        margin-bottom: 0.85rem;
+        margin-bottom: 0.75rem;
       }
 
       .mechanism-title {
         font-size: 1.25rem;
-        font-weight: 700;
+        font-weight: 800;
         color: $dark-color;
         margin-bottom: 1.25rem;
       }
@@ -304,7 +235,7 @@
         margin: 0;
 
         li {
-          font-size: 0.9375rem;
+          font-size: 0.95rem;
           color: $slate-color;
           line-height: 1.7;
           margin-bottom: 1rem;
@@ -313,7 +244,7 @@
           gap: 0.65rem;
 
           .bullet {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             line-height: 1.4;
             flex-shrink: 0;
           }
@@ -325,13 +256,10 @@
   // 比較表セクション
   .comparison-section {
     background-color: $light-bg;
-    border-bottom: 1px solid $border-color;
 
     .comparison-table-wrapper {
       background-color: #ffffff;
-      border: 1px solid $border-color;
-      border-radius: 12px;
-      overflow-x: auto;
+      border-radius: 4px;
 
       table {
         width: 100%;
@@ -342,22 +270,30 @@
           padding: 1.15rem 1.25rem;
           vertical-align: middle;
           border-bottom: 1px solid $border-color;
-          font-size: 0.925rem;
+          font-size: 0.9375rem;
+          color: $dark-color;
         }
 
         th {
-          background-color: #f1f5f9;
+          background-color: $surface-alt;
           font-weight: 700;
           color: $dark-color;
           text-align: left;
         }
 
-        // H2worksの静的Webの表の枠線
+        .compare-sub {
+          display: block;
+          font-size: 0.875rem;
+          font-weight: 400;
+          color: $slate-color;
+          margin-top: 0.2rem;
+        }
+
         .highlight-col {
           background-color: #eff6ff !important;
           border-left: 2px solid $primary-color !important;
           border-right: 2px solid $primary-color !important;
-          font-weight: 600;
+          font-weight: 700;
           color: $dark-color;
         }
 
@@ -372,36 +308,78 @@
         thead tr th.highlight-col {
           border-top: 2px solid $primary-color !important;
         }
+
+        @media (max-width: 767.98px) {
+          thead {
+            display: none;
+          }
+
+          tbody, tr, td {
+            display: block;
+            width: 100%;
+          }
+
+          tbody tr {
+            padding: 1rem;
+            border-bottom: 4px solid $light-bg;
+          }
+
+          tbody td {
+            padding: 0.65rem 0.5rem;
+            border-bottom: 1px solid $border-color;
+          }
+
+          tbody td:first-child {
+            font-size: 1.05rem;
+            background-color: $surface-alt;
+            padding: 0.75rem;
+            border-bottom: none;
+            margin-bottom: 0.35rem;
+          }
+
+          tbody td[data-label]::before {
+            content: attr(data-label);
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: $muted-color;
+            margin-bottom: 0.2rem;
+          }
+
+          tbody td.highlight-col {
+            border: 2px solid $primary-color !important;
+            padding: 0.85rem;
+            margin-top: 0.35rem;
+            border-radius: 4px;
+          }
+
+          tbody tr:last-child td.highlight-col {
+            border-bottom: 2px solid $primary-color !important;
+          }
+        }
       }
     }
   }
 
-  // 特徴セクション（洗練されたモダンカード）
+  // 特徴セクション
   .features-section {
-    border-bottom: 1px solid $border-color;
+    background-color: #ffffff;
 
     .feature-card {
       background-color: $light-bg;
-      border-radius: 12px;
-      padding: 2.25rem 2rem;
+      border-radius: 4px;
+      padding: 2rem;
       height: 100%;
-      border: 1px solid $border-color;
-      transition: transform 0.2s ease;
-
-      &:hover {
-        transform: translateY(-3px);
-      }
 
       .feature-title {
-        font-size: 1.25rem;
-        font-weight: 700;
+        font-size: 1.2rem;
+        font-weight: 800;
         color: $dark-color;
-        margin-bottom: 0.85rem;
-        letter-spacing: -0.01em;
+        margin-bottom: 0.75rem;
       }
 
       .feature-desc {
-        font-size: 0.9375rem;
+        font-size: 0.95rem;
         color: $slate-color;
         line-height: 1.7;
         margin: 0;
@@ -411,14 +389,13 @@
 
   // 料金プランセクション
   .pricing-section {
-    border-bottom: 1px solid $border-color;
+    background-color: $light-bg;
 
     .main-initial-card {
       background-color: #ffffff;
-      border: 2px solid $primary-color;
-      border-radius: 12px;
+      border-top: 4px solid $primary-color;
+      border-radius: 4px;
       padding: 2.25rem 2rem;
-      position: relative;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -431,16 +408,16 @@
       }
 
       .plan-summary {
-        font-size: 0.925rem;
+        font-size: 0.9375rem;
         color: $slate-color;
         margin-bottom: 1.25rem;
         line-height: 1.65;
       }
 
       .plan-price-wrapper {
-        border-top: 1px solid $border-color;
-        border-bottom: 1px solid $border-color;
-        padding: 1.25rem 0;
+        background-color: $light-bg;
+        padding: 1.25rem;
+        border-radius: 4px;
         margin-bottom: 1.5rem;
 
         .plan-price {
@@ -448,6 +425,7 @@
           font-weight: 800;
           color: $dark-color;
           line-height: 1;
+          font-variant-numeric: tabular-nums;
 
           .tax-note {
             font-size: 0.875rem;
@@ -474,10 +452,10 @@
           display: flex;
           align-items: flex-start;
           gap: 0.6rem;
-          font-size: 0.925rem;
+          font-size: 0.9375rem;
           color: $slate-color;
           margin-bottom: 0.75rem;
-          line-height: 1.55;
+          line-height: 1.6;
 
           svg {
             color: $primary-color;
@@ -488,49 +466,41 @@
       }
 
       .plan-disclaimer {
-        font-size: 0.8125rem;
-        color: #dc2626;
+        font-size: 0.875rem;
+        color: #b91c1c;
         background-color: #fef2f2;
-        padding: 0.6rem 0.85rem;
-        border-radius: 6px;
+        padding: 0.75rem 1rem;
+        border-radius: 4px;
         margin-bottom: 1.5rem;
-        line-height: 1.5;
+        line-height: 1.55;
       }
     }
 
     .option-card {
       background-color: #ffffff;
-      border: 1px solid $border-color;
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 1.75rem;
-      height: 100%;
+      flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease;
-
-      &:hover {
-        transform: translateY(-2px);
-      }
 
       .option-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.65rem;
 
         .option-tag {
-          font-size: 0.8125rem;
+          font-size: 0.875rem;
           font-weight: 700;
-          color: #d97706;
-          background-color: #fef3c7;
-          padding: 0.2rem 0.55rem;
-          border-radius: 4px;
+          color: $primary-color;
         }
 
         .option-price {
           font-size: 1.35rem;
           font-weight: 800;
           color: $dark-color;
+          font-variant-numeric: tabular-nums;
 
           .tax-note {
             font-size: 0.875rem;
@@ -542,14 +512,14 @@
       }
 
       .option-title {
-        font-size: 1.1rem;
+        font-size: 1.125rem;
         font-weight: 700;
         color: $dark-color;
         margin-bottom: 0.5rem;
       }
 
       .option-desc {
-        font-size: 0.9rem;
+        font-size: 0.9375rem;
         color: $slate-color;
         line-height: 1.65;
         margin-bottom: 0.75rem;
@@ -557,39 +527,36 @@
       }
 
       .option-note {
-        font-size: 0.8125rem;
+        font-size: 0.875rem;
         color: $muted-color;
-        line-height: 1.5;
-        border-top: 1px solid $border-color;
-        padding-top: 0.6rem;
+        line-height: 1.55;
       }
     }
 
     .running-card {
       background-color: #ffffff;
-      border: 1px solid $border-color;
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 2rem;
       height: 100%;
       display: flex;
       flex-direction: column;
 
       &.highlight-running {
-        border: 2px solid #16a34a;
-        background-color: #f0fdf4;
+        border-top: 4px solid #16a34a;
+        background-color: #ffffff;
       }
 
       .running-title {
         font-size: 1.25rem;
         font-weight: 800;
         color: $dark-color;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.75rem;
       }
 
       .running-price-wrap {
-        border-top: 1px solid $border-color;
-        border-bottom: 1px solid $border-color;
-        padding: 1rem 0;
+        background-color: $light-bg;
+        padding: 1rem 1.25rem;
+        border-radius: 4px;
         margin-bottom: 1.25rem;
 
         .running-price {
@@ -597,6 +564,7 @@
           font-weight: 800;
           color: $dark-color;
           line-height: 1;
+          font-variant-numeric: tabular-nums;
 
           .tax-note {
             font-size: 0.875rem;
@@ -607,9 +575,9 @@
       }
 
       .running-desc {
-        font-size: 0.925rem;
+        font-size: 0.9375rem;
         color: $slate-color;
-        line-height: 1.65;
+        line-height: 1.7;
         flex-grow: 1;
         margin-bottom: 0;
       }
@@ -618,50 +586,43 @@
     .pricing-notes {
       margin-top: 2.5rem;
       padding: 1.5rem;
-      background-color: $light-bg;
-      border: 1px solid $border-color;
-      border-radius: 8px;
+      background-color: #ffffff;
+      border-radius: 4px;
       font-size: 0.875rem;
       color: $muted-color;
-      line-height: 1.7;
+      line-height: 1.75;
     }
   }
 
   // 制作の流れセクション
   .flow-section {
-    background-color: $light-bg;
-    border-bottom: 1px solid $border-color;
+    background-color: #ffffff;
 
     .flow-step-card {
-      background-color: #ffffff;
-      border: 1px solid $border-color;
-      border-radius: 10px;
+      background-color: $light-bg;
+      border-radius: 4px;
       padding: 1.75rem 1.5rem;
       height: 100%;
-      position: relative;
 
       .step-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
 
         .step-time {
-          font-size: 0.8125rem;
-          color: $muted-color;
-          font-weight: 600;
+          font-size: 0.875rem;
+          color: $primary-color;
+          font-weight: 700;
         }
       }
 
       .step-title {
-        font-size: 1.05rem;
+        font-size: 1.0625rem;
         font-weight: 700;
         color: $dark-color;
         margin-bottom: 0.75rem;
       }
 
       .step-desc {
-        font-size: 0.875rem;
+        font-size: 0.9rem;
         color: $slate-color;
         line-height: 1.65;
         margin: 0;
@@ -669,17 +630,15 @@
     }
   }
 
-  // FAQセクション（Qバッジなしのモダンカード）
+  // FAQセクション
   .faq-section {
-    background-color: #ffffff;
-    border-bottom: 1px solid $border-color;
+    background-color: $light-bg;
 
     .faq-card {
-      background-color: $light-bg;
-      border: 1px solid $border-color;
-      border-radius: 10px;
+      background-color: #ffffff;
+      border-radius: 4px;
       padding: 1.75rem 2rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
 
       .faq-question {
         font-size: 1.1rem;
@@ -699,36 +658,16 @@
 
   // お問い合わせフォームセクション
   .contact-section {
-    background-color: $light-bg;
+    background-color: #ffffff;
 
     .contact-container {
-      max-width: 44rem;
-      margin: 0 auto;
+      max-width: 46rem;
     }
 
     .contact-card {
-      background-color: #ffffff;
-      border: 1px solid $border-color;
-      border-radius: 12px;
-      padding: 2.5rem 2rem;
-    }
-  }
-
-  // フッター
-  .lp-footer {
-    background-color: $dark-color;
-    color: #94a3b8;
-    padding: 3.5rem 0 2.5rem;
-    font-size: 0.9375rem;
-
-    a {
-      color: #cbd5e1;
-      text-decoration: none;
-      transition: color 0.15s ease;
-
-      &:hover {
-        color: #ffffff;
-      }
+      background-color: $light-bg;
+      border-radius: 4px;
+      padding: clamp(1.75rem, 3.5vw, 2.5rem);
     }
   }
 }
