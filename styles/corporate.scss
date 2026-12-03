@@ -273,12 +273,81 @@
   .studio-hero-title {
     font-family: var(--font-jp), var(--font-latin), sans-serif;
     font-feature-settings: "palt";
-    font-size: clamp(1.85rem, 4.4vw, 3.85rem);
+    font-size: clamp(1.75rem, 4.2vw, 3.7rem);
     font-weight: 700;
-    line-height: 1.18;
+    line-height: 1.24;
     letter-spacing: -0.025em;
     color: var(--ink);
     margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero-dynamic-stage {
+    text-align: center;
+  }
+
+  .hero-dynamic-interactive {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .hero-dynamic-row {
+    display: block;
+  }
+
+  .dt-root {
+    display: inline-block;
+    white-space: pre;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dt-morph-layer {
+    position: relative;
+    display: inline-block;
+    vertical-align: baseline;
+    text-align: left;
+  }
+
+  .dt-measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: pre;
+  }
+
+  .dt-strut {
+    display: inline-block;
+    width: 0;
+  }
+
+  .dt-glyph {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 50% 80%;
+    white-space: pre;
+    will-change: transform, opacity;
+  }
+
+  .dt-decode-host {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .dt-decode-cell {
+    display: inline-block;
+    width: 1ch;
+    text-align: center;
+
+    &[data-scramble] {
+      opacity: 0.45;
+    }
+
+    &[data-flash] {
+      color: var(--accent);
+    }
   }
 
   .studio-hero-split {

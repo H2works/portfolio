@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CorporateLayout from '@/components/corporate/CorporateLayout';
+import HeroDynamicHeadline from '@/components/corporate/HeroDynamicHeadline';
 import CapabilityPanelWidget from '@/components/corporate/CapabilityPanelWidget';
 import CorporateContactForm from '@/components/corporate/CorporateContactForm';
 
@@ -28,11 +29,7 @@ export default function Home() {
       {/* ============================================================ */}
       <section className="studio-hero">
         <div className="studio-container">
-          <h1 className="studio-hero-title studio-hero-enter">
-            AI実装とWeb設計で、
-            <br />
-            事業の骨格をつくる。
-          </h1>
+          <HeroDynamicHeadline />
 
           <div className="studio-hero-split studio-hero-enter-delay">
             <div>
