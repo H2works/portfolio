@@ -1,60 +1,400 @@
-// Web制作・静的化LP専用スタイル (H2works Studio Design System 準拠)
+// Web制作・静的化LP専用スタイル (学習ノート＆手書きマーカーコンセプト)
 
 .web-service-lp {
-  color: var(--ink, #111315);
-  background-color: var(--bg, #fafafa);
-  font-family: inherit;
-  line-height: 1.8;
-  font-size: 16px;
-  overflow-x: hidden;
-  width: 100%;
+  --note-paper: #fdfcf7;
+  --note-paper-alt: #f5f2e8;
+  --note-colophon: #efece0;
+  --note-border: #dad5c5;
+  --note-line: rgba(30, 64, 175, 0.06);
+  --note-grid: rgba(30, 64, 175, 0.048);
+  --note-margin-red: rgba(220, 38, 38, 0.28);
+  --note-ink: #181a1f;
+  --note-muted: #525866;
 
-  // ページ内目次バー
+  --ink: #181a1f;
+  --ink-secondary: #4a5058;
+  --ink-muted: #68707a;
+  --line: #dde0e5;
+  --accent: #1e40af;
+  --accent-hover: #17338f;
+  --dark: #111315;
+  --radius: 2px;
+
+  color: var(--note-ink);
+  background-color: var(--note-paper);
+  font-family: var(--font-latin), var(--font-jp), -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+  line-height: 1.85;
+  font-size: 16px;
+  overflow-x: clip;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+
+  .studio-container {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 56px);
+  }
+
+  .studio-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.75rem 1.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: var(--radius);
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  }
+
+  .studio-btn-primary {
+    background-color: var(--dark);
+    color: #fafafa;
+
+    &:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+  }
+
+  .studio-link {
+    display: inline-block;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    padding-bottom: 3px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    transition: color 0.2s ease, background-size 0.22s ease;
+
+    &:hover {
+      color: var(--accent);
+      background-size: 100% 2px;
+    }
+  }
+
+  // ===================================================================
+  // Independent Notebook Header
+  // ===================================================================
+  .note-lp-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: rgba(253, 252, 247, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--note-border);
+    padding-block: 0.85rem;
+  }
+
+  .note-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .note-brand-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .note-brand-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--note-ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .note-brand-sep {
+    color: var(--note-border);
+    font-weight: 400;
+    display: none;
+
+    @media (min-width: 576px) {
+      display: inline;
+    }
+  }
+
+  .note-brand-sub {
+    display: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--note-muted);
+
+    @media (min-width: 576px) {
+      display: inline;
+    }
+  }
+
+  .note-nav-desktop {
+    display: none;
+    align-items: center;
+    gap: 1.15rem;
+
+    @media (min-width: 992px) {
+      display: flex;
+    }
+
+    @media (min-width: 1200px) {
+      gap: 1.45rem;
+    }
+  }
+
+  .note-nav-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--note-muted);
+    text-decoration: none;
+    padding-block: 0.25rem;
+    transition: color 0.18s ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .note-header-cta {
+    display: none;
+    flex-shrink: 0;
+
+    @media (min-width: 992px) {
+      display: block;
+    }
+  }
+
+  .note-header-btn {
+    min-height: 40px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .note-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #ffffff;
+    color: var(--note-ink);
+    border: 1px solid var(--note-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+
+    @media (min-width: 992px) {
+      display: none;
+    }
+  }
+
+  .note-nav-mobile {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0 0.75rem;
+    margin-top: 0.85rem;
+    border-top: 1px dashed var(--note-border);
+
+    @media (min-width: 992px) {
+      display: none;
+    }
+
+    .note-nav-link {
+      padding: 0.68rem 0;
+      border-bottom: 1px solid rgba(218, 213, 197, 0.5);
+      font-size: 0.95rem;
+    }
+  }
+
+  // ===================================================================
+  // MarkerText & Mark Core Styles (Kokonut UI MIT layout primitives)
+  // ===================================================================
+  .marker-text-root {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .marker-mark {
+    background: transparent;
+    color: inherit;
+    text-decoration: none;
+    padding-inline: 1px;
+  }
+
+  .marker-nowrap {
+    white-space: nowrap;
+    margin-inline: 0.12em;
+  }
+
+  .marker-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .marker-layer-under {
+    z-index: -1;
+  }
+
+  .marker-layer-over {
+    z-index: 2;
+  }
+
+  .note-replay-row {
+    margin-top: 1.15rem;
+    min-height: 28px;
+  }
+
+  .note-replay-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 2px;
+    border: 1px solid var(--note-border);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--note-muted);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease, color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+
+    &.is-ready {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &:hover {
+      color: var(--accent, #1e40af);
+      border-color: var(--accent, #1e40af);
+      background: #ffffff;
+    }
+  }
+
+  // ===================================================================
+  // Study Notebook Surfaces & Margin Rules
+  // ===================================================================
+  .note-grid-surface {
+    background-color: var(--note-paper);
+    background-image:
+      linear-gradient(var(--note-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--note-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .note-lined-surface {
+    background-color: var(--note-paper-alt);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      var(--note-line) 31px,
+      var(--note-line) 32px
+    );
+  }
+
+  .note-theme-line {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--note-muted);
+    padding-bottom: 0.35rem;
+    border-bottom: 1.5px solid var(--note-border);
+    margin-bottom: 1.35rem;
+  }
+
+  .note-chapter {
+    display: inline-block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--accent, #1e40af);
+    padding-bottom: 0.18rem;
+    border-bottom: 2px solid rgba(30, 64, 175, 0.35);
+    margin-bottom: 0.85rem;
+  }
+
+  .note-margin-frame {
+    @media (min-width: 992px) {
+      border-left: 2px solid var(--note-margin-red);
+      padding-left: 2.25rem;
+    }
+  }
+
+  // ページ内目次バー（付箋インデックス風）
   .lp-anchor-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    margin-top: 3rem;
-    padding-block: 1rem;
-    border-top: 1px solid var(--line, #dde0e5);
-    border-bottom: 1px solid var(--line, #dde0e5);
+    gap: 0.5rem 1.5rem;
+    margin-top: 2.5rem;
+    padding: 0.9rem 1.15rem;
+    background: #ffffff;
+    border: 1px solid var(--note-border);
+    box-shadow: 3px 3px 0 #e9e4d4;
+    border-radius: var(--radius, 2px);
 
     a {
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--ink-secondary, #4a5058);
+      color: var(--note-muted);
       text-decoration: none;
-      padding-block: 0.25rem;
-      transition: color 0.18s ease;
+      padding-block: 0.2rem;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
 
       &:hover {
         color: var(--accent, #1e40af);
+        border-bottom-color: var(--accent, #1e40af);
       }
     }
   }
 
-  // ヒーローセクション
+  // ヒーローセクション（方眼ノート見開き）
   .hero-section {
-    padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 5vw, 4.5rem);
-    background-color: var(--bg, #fafafa);
+    padding: clamp(3.5rem, 6.5vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--note-border);
 
     .hero-title {
       font-family: var(--font-jp), var(--font-latin), sans-serif;
       font-feature-settings: "palt";
-      font-size: clamp(2rem, 4.3vw, 3.45rem);
-      font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      color: var(--ink, #111315);
-      margin-bottom: 1.5rem;
+      font-size: clamp(1.95rem, 4.1vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--note-ink);
+      margin-bottom: 1.45rem;
     }
 
     .hero-lead {
-      font-size: 1.0625rem;
+      font-size: 1.05rem;
       color: var(--ink-secondary, #4a5058);
-      line-height: 1.85;
-      max-width: 38rem;
-      margin-bottom: 2rem;
+      line-height: 1.95;
+      max-width: 39rem;
+      margin-bottom: 1.5rem;
     }
 
     .hero-cta-group {
@@ -62,29 +402,35 @@
       flex-wrap: wrap;
       gap: 1rem 1.5rem;
       align-items: center;
-      margin-bottom: 1.5rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .hero-guarantees {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem 2rem;
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--line, #dde0e5);
+      margin-top: 1.75rem;
+      padding-top: 1.35rem;
+      border-top: 1px dashed var(--note-border);
 
       .guarantee-item {
         font-size: 0.9375rem;
-        font-weight: 600;
-        color: var(--ink, #111315);
+        font-weight: 700;
+        color: var(--note-ink);
       }
     }
   }
 
+  // ノートに貼られた図解メモ風
   .migration-visual {
     width: 100%;
     max-width: 540px;
     margin-inline: auto;
+    background: #ffffff;
+    border: 1px solid var(--note-border);
+    padding: 0.75rem;
+    box-shadow: 5px 5px 0 #e6e1d0;
 
     svg {
       display: block;
@@ -95,101 +441,137 @@
 
   // セクション共通
   .section-padding {
-    padding: clamp(4.5rem, 8vw, 6.5rem) 0;
+    padding: clamp(4.25rem, 7.5vw, 6rem) 0;
+    border-bottom: 1px solid var(--note-border);
   }
 
   .section-header {
-    max-width: 46rem;
-    margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+    max-width: 52rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
 
     .section-title {
       font-family: var(--font-jp), var(--font-latin), sans-serif;
       font-feature-settings: "palt";
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.025em;
-      color: var(--ink, #111315);
+      font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--note-ink);
       margin-bottom: 0.85rem;
     }
 
     .section-subtitle {
       font-size: 1rem;
       color: var(--ink-secondary, #4a5058);
-      line-height: 1.8;
+      line-height: 1.85;
       margin: 0;
     }
   }
 
-  // お悩みセクション（箱カードではなく2pxトップルール区切りのグリッド）
+  // お悩みセクション（マスキングテープ付き付箋メモ＋まとめ板書）
   .problem-section {
-    background-color: var(--surface, #f2f3f5);
+    .col-12:nth-child(even) .problem-card::before {
+      background: rgba(147, 197, 253, 0.42);
+      transform: translateX(-50%) rotate(1.6deg);
+    }
 
     .problem-card {
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--ink, #111315);
+      position: relative;
+      background-color: #ffffff;
+      border: 1px solid var(--note-border);
+      box-shadow: 3px 3px 0 #e7e2d3;
+      border-radius: var(--radius, 2px);
+      padding: 1.85rem 1.65rem 1.6rem;
       height: 100%;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        width: 54px;
+        height: 14px;
+        background: rgba(253, 224, 71, 0.45);
+        border-inline: 1px dashed rgba(180, 150, 40, 0.25);
+        transform: translateX(-50%) rotate(-1.8deg);
+        pointer-events: none;
+      }
 
       .problem-heading {
         font-size: 1.0625rem;
         font-weight: 700;
-        color: var(--ink, #111315);
-        margin-bottom: 0.55rem;
+        color: var(--note-ink);
+        margin-bottom: 0.6rem;
+        line-height: 1.5;
       }
 
       .problem-text {
         font-size: 0.9375rem;
         color: var(--ink-secondary, #4a5058);
-        line-height: 1.75;
+        line-height: 1.85;
         margin: 0;
       }
     }
 
     .solution-banner {
-      background-color: var(--dark, #111315);
+      background-color: #161b26;
       color: #fafafa;
+      border: 1px solid #2b3346;
+      box-shadow: 5px 5px 0 #d5cfbd;
       border-radius: var(--radius, 2px);
-      padding: clamp(2rem, 4vw, 3rem);
+      padding: clamp(1.85rem, 3.8vw, 2.75rem);
+
+      .solution-kicker {
+        display: inline-block;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: #fde047;
+        border-bottom: 1px solid rgba(253, 224, 71, 0.45);
+        padding-bottom: 0.15rem;
+        margin-bottom: 0.75rem;
+      }
 
       .solution-title {
-        font-size: clamp(1.2rem, 2vw, 1.45rem);
+        font-size: clamp(1.25rem, 2.2vw, 1.65rem);
         font-weight: 700;
+        line-height: 1.45;
+        color: #ffffff;
         margin-bottom: 0.75rem;
-        color: #fafafa;
       }
 
       .solution-desc {
-        color: #b4bcc7;
         font-size: 1rem;
+        color: #cbd5e1;
+        line-height: 1.85;
         margin: 0;
-        line-height: 1.8;
         max-width: 52rem;
       }
     }
   }
 
-  // 安全性の仕組み
+  // 安全性の仕組みセクション（赤ペン比較 vs 青ペン解説）
   .mechanism-section {
-    background-color: var(--bg, #fafafa);
-
     .mechanism-box {
-      padding: 2rem;
-      border-radius: var(--radius, 2px);
+      padding: clamp(1.75rem, 3.5vw, 2.4rem);
       height: 100%;
+      border-radius: var(--radius, 2px);
+      border: 1px solid var(--note-border);
+      background-color: #ffffff;
+      box-shadow: 4px 4px 0 #ebe6d7;
 
       &.danger-side {
-        background-color: var(--surface, #f2f3f5);
-        border-top: 3px solid #9a3412;
+        border-top: 3px solid #dc2626;
 
         .mechanism-badge {
-          color: #9a3412;
+          color: #dc2626;
         }
       }
 
       &.safe-side {
-        background-color: #ffffff;
-        border: 1px solid var(--line, #dde0e5);
+        background-color: #fafcff;
+        border-color: #c5d6ef;
         border-top: 3px solid var(--accent, #1e40af);
+        box-shadow: 4px 4px 0 #dce5f5;
 
         .mechanism-badge {
           color: var(--accent, #1e40af);
@@ -199,14 +581,15 @@
       .mechanism-badge {
         font-size: 0.875rem;
         font-weight: 700;
-        margin-bottom: 0.6rem;
+        margin-bottom: 0.45rem;
       }
 
       .mechanism-title {
-        font-size: 1.25rem;
+        font-size: 1.3rem;
         font-weight: 700;
-        color: var(--ink, #111315);
-        margin-bottom: 1.25rem;
+        margin-bottom: 1.4rem;
+        color: var(--note-ink);
+        line-height: 1.4;
       }
 
       .mechanism-list {
@@ -215,21 +598,25 @@
         margin: 0;
 
         li {
-          font-size: 0.95rem;
-          color: var(--ink-secondary, #4a5058);
-          line-height: 1.75;
-          margin-bottom: 0.9rem;
-          padding-left: 1rem;
           position: relative;
+          padding-left: 1.25rem;
+          margin-bottom: 1.2rem;
+          font-size: 0.95rem;
+          line-height: 1.9;
+          color: var(--ink-secondary, #4a5058);
 
           &::before {
             content: "";
             position: absolute;
             left: 0;
-            top: 0.65em;
+            top: 0.78em;
             width: 5px;
             height: 5px;
             background-color: currentColor;
+          }
+
+          &:last-child {
+            margin-bottom: 0;
           }
         }
       }
@@ -238,132 +625,164 @@
 
   // 比較表セクション
   .comparison-section {
-    background-color: var(--surface, #f2f3f5);
-
     .comparison-table-wrapper {
-      background-color: #ffffff;
-      border: 1px solid var(--line, #dde0e5);
+      overflow-x: auto;
+      background: #ffffff;
       border-radius: var(--radius, 2px);
+      border: 1px solid var(--note-border);
+      box-shadow: 4px 4px 0 #e7e2d3;
+    }
 
-      table {
+    table {
+      width: 100%;
+      margin: 0;
+      border-collapse: collapse;
+
+      th,
+      td {
+        padding: 1.25rem 1.35rem;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line, #dde0e5);
+      }
+
+      thead th {
+        background-color: #faf9f4;
+        color: var(--note-ink);
+        font-weight: 700;
+        font-size: 0.9375rem;
+        border-bottom: 2px solid var(--note-ink);
+
+        &.highlight-col {
+          background-color: #161b26;
+          color: #ffffff;
+        }
+      }
+
+      tbody td {
+        font-size: 0.95rem;
+        color: var(--ink-secondary, #4a5058);
+        line-height: 1.75;
+
+        &.highlight-col {
+          background-color: #f4f7fc;
+          font-weight: 600;
+          color: var(--note-ink);
+        }
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .compare-sub {
+        display: block;
+        font-size: 0.8125rem;
+        font-weight: 400;
+        color: var(--ink-muted, #68707a);
+        margin-top: 0.25rem;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .comparison-table-wrapper {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
         width: 100%;
-        margin-bottom: 0;
-        border-collapse: collapse;
+      }
 
-        th, td {
-          padding: 1.15rem 1.25rem;
-          vertical-align: middle;
-          border-bottom: 1px solid var(--line, #dde0e5);
-          font-size: 0.9375rem;
-          color: var(--ink, #111315);
-        }
+      thead {
+        display: none;
+      }
 
-        th {
-          background-color: #f6f7f9;
+      tbody tr {
+        background: #ffffff;
+        border: 1px solid var(--note-border);
+        border-radius: var(--radius, 2px);
+        margin-bottom: 1rem;
+        padding: 0.5rem 0;
+      }
+
+      tbody td {
+        border: none;
+        border-bottom: 1px solid var(--line, #dde0e5);
+        padding: 0.85rem 1rem;
+
+        &:first-child {
           font-weight: 700;
-          color: var(--ink, #111315);
-          text-align: left;
+          color: var(--note-ink);
+          background-color: #faf9f4;
         }
 
-        .compare-sub {
-          display: block;
-          font-size: 0.875rem;
-          font-weight: 400;
-          color: var(--ink-secondary, #4a5058);
-          margin-top: 0.2rem;
-        }
-
-        .highlight-col {
-          background-color: #f4f7ff !important;
-          border-left: 2px solid var(--accent, #1e40af) !important;
-          border-right: 2px solid var(--accent, #1e40af) !important;
-          font-weight: 700;
-          color: var(--ink, #111315);
-        }
-
-        tr:last-child td {
+        &:last-child {
           border-bottom: none;
         }
 
-        tr:last-child td.highlight-col {
-          border-bottom: 2px solid var(--accent, #1e40af) !important;
+        &::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 0.78rem;
+          font-weight: 700;
+          color: var(--ink-muted, #68707a);
+          margin-bottom: 0.25rem;
         }
 
-        thead tr th.highlight-col {
-          border-top: 2px solid var(--accent, #1e40af) !important;
+        &:first-child::before {
+          display: none;
         }
 
-        @media (max-width: 767.98px) {
-          thead {
-            display: none;
-          }
-
-          tbody, tr, td {
-            display: block;
-            width: 100%;
-          }
-
-          tbody tr {
-            padding: 1rem;
-            border-bottom: 4px solid var(--surface, #f2f3f5);
-          }
-
-          tbody td {
-            padding: 0.65rem 0.5rem;
-            border-bottom: 1px solid var(--line, #dde0e5);
-          }
-
-          tbody td:first-child {
-            font-size: 1.05rem;
-            background-color: #f6f7f9;
-            padding: 0.75rem;
-            border-bottom: none;
-            margin-bottom: 0.35rem;
-          }
-
-          tbody td[data-label]::before {
-            content: attr(data-label);
-            display: block;
-            font-size: 0.8125rem;
-            font-weight: 700;
-            color: var(--ink-muted, #68707a);
-            margin-bottom: 0.2rem;
-          }
-
-          tbody td.highlight-col {
-            border: 2px solid var(--accent, #1e40af) !important;
-            padding: 0.85rem;
-            margin-top: 0.35rem;
-          }
-
-          tbody tr:last-child td.highlight-col {
-            border-bottom: 2px solid var(--accent, #1e40af) !important;
-          }
+        &.highlight-col::before {
+          color: var(--accent, #1e40af);
         }
       }
     }
   }
 
-  // 特徴セクション（トップ罫線構成）
+  // 特徴セクション（4つの要点メモ）
   .features-section {
-    background-color: var(--bg, #fafafa);
-
     .feature-card {
-      padding-top: 1.25rem;
-      border-top: 2px solid var(--ink, #111315);
+      background: #ffffff;
+      border: 1px solid var(--note-border);
+      border-top: 2px solid var(--note-ink);
+      padding: 1.5rem;
       height: 100%;
+      box-shadow: 3px 3px 0 #ebe6d7;
+
+      .feature-point-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1.5px solid var(--accent, #1e40af);
+        font-size: 0.8125rem;
+        font-weight: 800;
+        color: var(--accent, #1e40af);
+        margin-bottom: 0.75rem;
+      }
 
       .feature-title {
-        font-size: 1.15rem;
+        font-size: 1.125rem;
         font-weight: 700;
-        color: var(--ink, #111315);
-        margin-bottom: 0.75rem;
+        color: var(--note-ink);
+        margin-bottom: 0.65rem;
+        line-height: 1.45;
       }
 
       .feature-desc {
         font-size: 0.9375rem;
         color: var(--ink-secondary, #4a5058);
-        line-height: 1.75;
+        line-height: 1.85;
         margin: 0;
       }
     }
@@ -371,220 +790,210 @@
 
   // 料金プランセクション
   .pricing-section {
-    background-color: var(--surface, #f2f3f5);
-
     .main-initial-card {
-      background-color: #ffffff;
-      border: 1px solid var(--line, #dde0e5);
-      border-top: 3px solid var(--accent, #1e40af);
+      background: #ffffff;
+      border: 2px solid var(--note-ink);
+      box-shadow: 5px 5px 0 #e6e1d0;
       border-radius: var(--radius, 2px);
-      padding: 2.25rem 2rem;
+      padding: clamp(2rem, 3.5vw, 2.75rem);
       height: 100%;
-      display: flex;
-      flex-direction: column;
 
       .plan-name {
         font-size: 1.35rem;
         font-weight: 700;
-        color: var(--ink, #111315);
-        margin-bottom: 0.5rem;
+        color: var(--note-ink);
+        margin-bottom: 0.6rem;
       }
 
       .plan-summary {
-        font-size: 0.9375rem;
         color: var(--ink-secondary, #4a5058);
-        margin-bottom: 1.25rem;
-        line-height: 1.7;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
       }
 
       .plan-price-wrapper {
-        padding: 1.25rem 0;
-        border-top: 1px solid var(--line, #dde0e5);
-        border-bottom: 1px solid var(--line, #dde0e5);
+        border-top: 1px dashed var(--note-border);
+        border-bottom: 1px dashed var(--note-border);
+        padding-block: 1.25rem;
         margin-bottom: 1.5rem;
+      }
 
-        .plan-price {
-          font-size: 2.5rem;
-          font-weight: 800;
-          color: var(--ink, #111315);
-          line-height: 1;
-          font-variant-numeric: tabular-nums;
+      .plan-price {
+        font-size: clamp(2.15rem, 3.5vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--note-ink);
+        line-height: 1.2;
 
-          .tax-note {
-            font-size: 0.875rem;
-            font-weight: normal;
-            color: var(--ink-muted, #68707a);
-            margin-left: 0.35rem;
-          }
-        }
-
-        .plan-period {
-          font-size: 0.875rem;
+        .tax-note {
+          font-size: 0.9rem;
+          font-weight: 500;
           color: var(--ink-muted, #68707a);
-          margin-top: 0.5rem;
+          margin-left: 0.35rem;
         }
+      }
+
+      .plan-period {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--accent, #1e40af);
+        margin-top: 0.45rem;
       }
 
       .plan-features {
         list-style: none;
         padding: 0;
-        margin: 0 0 1.75rem;
-        flex-grow: 1;
+        margin: 0 0 1.5rem;
 
         li {
           display: flex;
           align-items: flex-start;
-          gap: 0.6rem;
-          font-size: 0.9375rem;
+          gap: 0.7rem;
+          margin-bottom: 0.85rem;
+          font-size: 0.95rem;
+          line-height: 1.75;
           color: var(--ink-secondary, #4a5058);
-          margin-bottom: 0.75rem;
-          line-height: 1.65;
 
           svg {
             color: var(--accent, #1e40af);
             flex-shrink: 0;
-            margin-top: 0.25rem;
+            margin-top: 0.35rem;
           }
         }
       }
 
       .plan-disclaimer {
-        font-size: 0.875rem;
-        color: #9a3412;
-        background-color: var(--surface, #f2f3f5);
-        padding: 0.85rem 1rem;
-        border-radius: var(--radius, 2px);
+        font-size: 0.8125rem;
+        color: var(--ink-muted, #68707a);
+        line-height: 1.65;
         margin-bottom: 1.5rem;
-        line-height: 1.6;
       }
     }
 
     .option-card {
-      background-color: #ffffff;
-      border: 1px solid var(--line, #dde0e5);
+      background: #ffffff;
+      border: 1px solid var(--note-border);
+      box-shadow: 3px 3px 0 #ebe6d7;
       border-radius: var(--radius, 2px);
-      padding: 1.65rem 1.75rem;
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
+      padding: 1.4rem 1.55rem;
 
       .option-header {
         display: flex;
-        align-items: center;
+        flex-wrap: wrap;
         justify-content: space-between;
-        margin-bottom: 0.65rem;
+        align-items: baseline;
+        gap: 0.5rem 1rem;
+        margin-bottom: 0.45rem;
+      }
 
-        .option-tag {
-          font-size: 0.875rem;
-          font-weight: 700;
-          color: var(--accent, #1e40af);
-        }
+      .option-tag {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--accent, #1e40af);
+      }
 
-        .option-price {
-          font-size: 1.35rem;
-          font-weight: 800;
-          color: var(--ink, #111315);
-          font-variant-numeric: tabular-nums;
+      .option-price {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--note-ink);
 
-          .tax-note {
-            font-size: 0.875rem;
-            font-weight: normal;
-            color: var(--ink-muted, #68707a);
-            margin-left: 0.25rem;
-          }
+        .tax-note {
+          font-size: 0.8125rem;
+          font-weight: 500;
+          color: var(--ink-muted, #68707a);
+          margin-left: 0.2rem;
         }
       }
 
       .option-title {
-        font-size: 1.1rem;
+        font-size: 1.08rem;
         font-weight: 700;
-        color: var(--ink, #111315);
-        margin-bottom: 0.5rem;
+        color: var(--note-ink);
+        margin-bottom: 0.4rem;
       }
 
       .option-desc {
-        font-size: 0.9375rem;
+        font-size: 0.9rem;
         color: var(--ink-secondary, #4a5058);
-        line-height: 1.7;
-        margin-bottom: 0.75rem;
-        flex-grow: 1;
+        line-height: 1.75;
       }
 
       .option-note {
-        font-size: 0.875rem;
+        font-size: 0.8125rem;
         color: var(--ink-muted, #68707a);
-        line-height: 1.6;
+        margin-top: 0.45rem;
       }
     }
 
     .running-card {
-      background-color: #ffffff;
-      border: 1px solid var(--line, #dde0e5);
+      background: #ffffff;
+      border: 1px solid var(--note-border);
+      box-shadow: 4px 4px 0 #ebe6d7;
       border-radius: var(--radius, 2px);
-      padding: 2rem;
+      padding: clamp(1.75rem, 3vw, 2.25rem);
       height: 100%;
-      display: flex;
-      flex-direction: column;
 
       &.highlight-running {
+        border-color: var(--accent, #1e40af);
         border-top: 3px solid var(--accent, #1e40af);
       }
 
       .running-title {
-        font-size: 1.2rem;
+        font-size: 1.125rem;
         font-weight: 700;
-        color: var(--ink, #111315);
+        color: var(--note-ink);
         margin-bottom: 0.75rem;
       }
 
-      .running-price-wrap {
-        padding: 1rem 0;
-        border-top: 1px solid var(--line, #dde0e5);
-        border-bottom: 1px solid var(--line, #dde0e5);
-        margin-bottom: 1.25rem;
+      .running-price {
+        font-size: clamp(2rem, 3vw, 2.5rem);
+        font-weight: 800;
+        color: var(--note-ink);
+        line-height: 1.2;
+        margin-bottom: 1rem;
 
-        .running-price {
-          font-size: 2.25rem;
-          font-weight: 800;
-          color: var(--ink, #111315);
-          line-height: 1;
-          font-variant-numeric: tabular-nums;
-
-          .tax-note {
-            font-size: 0.875rem;
-            font-weight: normal;
-            color: var(--ink-muted, #68707a);
-          }
+        .tax-note {
+          font-size: 0.9rem;
+          font-weight: 500;
+          color: var(--ink-muted, #68707a);
         }
       }
 
       .running-desc {
         font-size: 0.9375rem;
         color: var(--ink-secondary, #4a5058);
-        line-height: 1.75;
-        flex-grow: 1;
-        margin-bottom: 0;
+        line-height: 1.85;
+        margin: 0;
       }
     }
 
     .pricing-notes {
-      margin-top: 2.5rem;
-      padding: 1.5rem 0 0;
-      border-top: 1px solid var(--line, #dde0e5);
+      margin-top: 2.25rem;
+      padding: 1.5rem 1.75rem;
+      background: #ffffff;
+      border: 1px solid var(--note-border);
+      border-left: 3px solid var(--note-ink);
+      border-radius: var(--radius, 2px);
       font-size: 0.875rem;
       color: var(--ink-secondary, #4a5058);
       line-height: 1.8;
+
+      div + div {
+        margin-top: 0.25rem;
+      }
     }
   }
 
-  // 制作の流れセクション（順序番号あり：工程シーケンス）
+  // 制作の流れセクション（5ステップ・手順ノート）
   .flow-section {
-    background-color: var(--bg, #fafafa);
-
     .flow-step-card {
-      padding-top: 1.25rem;
-      border-top: 2px solid var(--ink, #111315);
+      background: #ffffff;
+      border: 1px solid var(--note-border);
+      border-top: 2px solid var(--note-ink);
+      padding: 1.45rem;
       height: 100%;
+      box-shadow: 3px 3px 0 #ebe6d7;
 
       .step-header {
         display: flex;
@@ -595,7 +1004,7 @@
         .step-num {
           font-size: 0.875rem;
           font-weight: 800;
-          color: var(--ink, #111315);
+          color: var(--note-ink);
           font-variant-numeric: tabular-nums;
         }
 
@@ -609,23 +1018,21 @@
       .step-title {
         font-size: 1.0625rem;
         font-weight: 700;
-        color: var(--ink, #111315);
+        color: var(--note-ink);
         margin-bottom: 0.65rem;
       }
 
       .step-desc {
         font-size: 0.9rem;
         color: var(--ink-secondary, #4a5058);
-        line-height: 1.7;
+        line-height: 1.8;
         margin: 0;
       }
     }
   }
 
-  // FAQセクション（全幅トップ見出し＋フルワイド罫線アコーディオン）
+  // FAQセクション
   .faq-section {
-    background-color: var(--surface, #f2f3f5);
-
     .faq-head {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -640,29 +1047,36 @@
       .section-title {
         font-family: var(--font-jp), var(--font-latin), sans-serif;
         font-feature-settings: "palt";
-        font-size: clamp(1.65rem, 3vw, 2.35rem);
-        font-weight: 700;
-        line-height: 1.25;
-        letter-spacing: -0.025em;
-        color: var(--ink, #111315);
+        font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        color: var(--note-ink);
         margin: 0;
       }
 
       .section-subtitle {
         font-size: 1rem;
         color: var(--ink-secondary, #4a5058);
-        line-height: 1.8;
+        line-height: 1.85;
         margin: 0;
       }
     }
 
     .faq-list {
-      border-bottom: 1px solid var(--line, #dde0e5);
+      background: #ffffff;
+      border: 1px solid var(--note-border);
+      box-shadow: 4px 4px 0 #e7e2d3;
+      padding-inline: clamp(1.25rem, 3vw, 2rem);
       width: 100%;
     }
 
     .faq-item {
       border-top: 1px solid var(--line, #dde0e5);
+
+      &:first-child {
+        border-top: none;
+      }
     }
 
     .faq-trigger {
@@ -671,13 +1085,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
-      padding: 1.45rem 0;
+      padding: 1.4rem 0;
       background: transparent;
       border: none;
       text-align: left;
       cursor: pointer;
-      color: var(--ink, #111315);
-      font-size: 1.0625rem;
+      color: var(--note-ink);
+      font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.5;
 
@@ -694,8 +1108,7 @@
       transition: transform 0.2s ease;
     }
 
-    .faq-item[open] .faq-icon,
-    .faq-item.is-open .faq-icon {
+    .faq-item[open] .faq-icon {
       transform: rotate(45deg);
       color: var(--accent, #1e40af);
     }
@@ -704,14 +1117,14 @@
       padding-bottom: 1.5rem;
       font-size: 0.95rem;
       color: var(--ink-secondary, #4a5058);
-      line-height: 1.8;
+      line-height: 1.85;
       max-width: 50rem;
     }
   }
 
-  // お問い合わせフォームセクション（左：見出しと補足 ／ 右：フォーム）
+  // お問い合わせフォームセクション
   .contact-section {
-    background-color: var(--bg, #fafafa);
+    border-bottom: none;
 
     .contact-split {
       display: grid;
@@ -732,33 +1145,33 @@
       .section-title {
         font-family: var(--font-jp), var(--font-latin), sans-serif;
         font-feature-settings: "palt";
-        font-size: clamp(1.65rem, 2.8vw, 2.2rem);
-        font-weight: 700;
-        line-height: 1.28;
-        letter-spacing: -0.025em;
-        color: var(--ink, #111315);
+        font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+        font-weight: 800;
+        line-height: 1.32;
+        letter-spacing: -0.02em;
+        color: var(--note-ink);
         margin-bottom: 1rem;
       }
 
       .section-subtitle {
         font-size: 1rem;
         color: var(--ink-secondary, #4a5058);
-        line-height: 1.8;
+        line-height: 1.85;
         margin-bottom: 2rem;
       }
     }
 
     .contact-points {
-      border-top: 1px solid var(--line, #dde0e5);
+      border-top: 1px dashed var(--note-border);
     }
 
     .contact-point-item {
-      padding-block: 1.25rem;
-      border-bottom: 1px solid var(--line, #dde0e5);
+      padding-block: 1.2rem;
+      border-bottom: 1px dashed var(--note-border);
 
       .point-title {
         font-weight: 700;
-        color: var(--ink, #111315);
+        color: var(--note-ink);
         margin-bottom: 0.3rem;
       }
 
@@ -766,13 +1179,14 @@
         margin: 0;
         font-size: 0.9375rem;
         color: var(--ink-secondary, #4a5058);
-        line-height: 1.75;
+        line-height: 1.8;
       }
     }
 
     .contact-card {
       background-color: #ffffff;
-      border: 1px solid var(--line, #dde0e5);
+      border: 1px solid var(--note-border);
+      box-shadow: 5px 5px 0 #e6e1d0;
       border-radius: var(--radius, 2px);
       padding: clamp(1.75rem, 4vw, 3rem);
 
@@ -783,6 +1197,94 @@
         padding: 0.65rem 0.85rem;
         font-size: 0.95rem;
       }
+    }
+  }
+
+  // ===================================================================
+  // Independent Notebook Colophon Footer
+  // ===================================================================
+  .note-lp-footer {
+    background-color: var(--note-colophon);
+    border-top: 2px solid var(--note-ink);
+    padding-top: clamp(3.5rem, 6vw, 4.75rem);
+    padding-bottom: 2.25rem;
+    color: var(--note-muted);
+  }
+
+  .note-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem 3rem;
+    margin-bottom: 2.75rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1.45fr 1fr 1fr;
+    }
+  }
+
+  .note-footer-brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--note-ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .note-footer-desc {
+    max-width: 38ch;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 0.85rem;
+  }
+
+  .note-footer-mail {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--note-ink);
+  }
+
+  .note-footer-heading {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--note-ink);
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px dashed var(--note-border);
+  }
+
+  .note-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+
+    a {
+      color: var(--note-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.18s ease;
+
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+
+  .note-footer-bottom {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--note-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
     }
   }
 }
