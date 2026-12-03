@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import CorporateLayout from '@/components/corporate/CorporateLayout';
 import HeroDynamicHeadline from '@/components/corporate/HeroDynamicHeadline';
-import CapabilityPanelWidget from '@/components/corporate/CapabilityPanelWidget';
 import CorporateContactForm from '@/components/corporate/CorporateContactForm';
 
 export const metadata: Metadata = {
@@ -30,27 +29,6 @@ export default function Home() {
       <section className="studio-hero">
         <div className="studio-container">
           <HeroDynamicHeadline />
-
-          <div className="studio-hero-split studio-hero-enter-delay">
-            <div>
-              <p className="studio-hero-lead">
-                H2works（エイチツーワークス）は、業務DX・生成AIの実務導入から、モダンなコーポレートサイト構築、既存Web資産の静的化までをエンジニアが設計から実装まで一貫して手掛けるスタジオです。
-              </p>
-
-              <div className="studio-hero-actions">
-                <a href="#contact" className="studio-btn studio-btn-primary">
-                  相談をはじめる
-                </a>
-                <Link href="/web" className="studio-link">
-                  Web静的化サービス（初期5万円から）
-                </Link>
-              </div>
-            </div>
-
-            <div>
-              <CapabilityPanelWidget />
-            </div>
-          </div>
         </div>
       </section>
 
@@ -85,10 +63,10 @@ export default function Home() {
             <div className="studio-service-row">
               <div>
                 <h3>コーポレートWeb制作・CMS構築</h3>
-                <div className="service-scope">Next.js ／ TypeScript ／ microCMS</div>
+                <div className="service-scope">Next.js ／ TypeScript ／ ヘッドレスCMS</div>
               </div>
               <p>
-                Next.jsとTypeScriptを用いた高速かつ堅牢な企業サイトを一から設計・開発します。お知らせや導入事例を自社で更新できるHeadless CMS（microCMS等）連携を、公開サーバー上に管理画面を持たない安全な静的配信構成で実現します。
+                Next.jsとTypeScriptを用いた高速かつ堅牢な企業サイトを一から設計・開発します。お知らせや導入事例を自社で更新できるヘッドレスCMS連携を、公開サーバー上に管理画面を持たない安全な静的配信構成で実現します。
               </p>
               <div>
                 <a href="#contact" className="studio-link">

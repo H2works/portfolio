@@ -534,7 +534,7 @@ export default function WebServicePage() {
                         </div>
                         <div className="option-title">お知らせ・News定期更新（ヘッドレスCMS連携）</div>
                         <div className="option-desc">
-                          お知らせやNewsなどの定期更新記事をご自身で手軽に投稿できる仕組みを構築します。完全静的配信（フルSSG）を前提とし、安全な専用管理画面（microCMS等）からPC・スマホで直感的に記事を公開できます。
+                          お知らせやNewsなどの定期更新記事をご自身で手軽に投稿できる仕組みを構築します。完全静的配信（フルSSG）を前提とし、ヘッドレスCMSの安全な専用管理画面からPC・スマホで直感的に記事を公開できます。
                         </div>
                         <div className="option-note">
                           ※フルSSG環境で安全・高速に動作させるため、記事検索機能（デプロイ時の静的JSONインデックス生成とブラウザ即時検索）やカテゴリ絞り込み機能の有無によって金額が変動します（要お見積り）。
