@@ -79,7 +79,7 @@ export default function WebServicePage() {
                 </div>
               </div>
 
-              <nav className="lp-anchor-nav" aria-label="ノートの目次">
+              <nav className="lp-anchor-nav" aria-label="ページ内目次">
                 <a href="#problem">01 よくあるお悩み</a>
                 <a href="#security">02 安全性の仕組み</a>
                 <a href="#comparison">03 他社ツール比較</a>
@@ -840,7 +840,7 @@ export default function WebServicePage() {
             </div>
 
             <div>
-              <div className="note-footer-heading">ノートの目次</div>
+              <div className="note-footer-heading">ページ構成</div>
               <ul className="note-footer-links">
                 <li><a href="#problem">01 よくあるお悩み</a></li>
                 <li><a href="#security">02 安全性の仕組み</a></li>

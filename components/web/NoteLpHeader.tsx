@@ -17,7 +17,7 @@ export default function NoteLpHeader() {
               H2works
             </a>
             <span className="note-brand-sep" aria-hidden="true">/</span>
-            <span className="note-brand-sub">Web静的化ノート</span>
+            <span className="note-brand-sub">Web静的化サービス</span>
           </div>
 
           <nav className="note-nav-desktop" aria-label="静的化LPナビゲーション">
