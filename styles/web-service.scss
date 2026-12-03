@@ -96,9 +96,7 @@
     position: sticky;
     top: 0;
     z-index: 1030;
-    background-color: rgba(253, 252, 247, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background-color: rgba(253, 252, 247, 0.98);
     border-bottom: 1px solid var(--note-border);
     padding-block: 0.85rem;
   }

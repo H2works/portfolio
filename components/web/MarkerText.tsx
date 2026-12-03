@@ -3,7 +3,8 @@
 /**
  * Adapted from Kokonut UI Marker Text (@dorianbaffier, MIT license)
  * https://kokonutui.com/docs/texts/marker-text
- * Rebuilt without Tailwind / lucide-react dependencies using local CSS classes.
+ * Optimized for long-form pages: tight per-stroke mask bounds, rAF-batched
+ * layout measurement, and automatic mask removal after stroke animation finishes.
  */
 
 import {
@@ -23,25 +24,16 @@ export type MarkType = 'highlight' | 'underline' | 'circle' | 'box' | 'strike';
 
 export interface MarkProps {
   children: ReactNode;
-  /** How the phrase is marked. */
   type?: MarkType;
-  /** Any CSS color. Each type has its own default. */
   color?: string;
-  /** Pen width in px. Defaults to a width that suits the font size. */
   strokeWidth?: number;
   className?: string;
 }
 
 export interface MarkerTextProps {
   children: ReactNode;
-  /**
-   * Controlled. `true` draws the marks, `false` hides them. Leave it out and
-   * they draw once, the first time the text is on screen.
-   */
   show?: boolean;
-  /** Milliseconds between one mark finishing and the next one starting. */
   gap?: number;
-  /** Called after the last mark lands. */
   onDrawn?: () => void;
   as?: ElementType;
   className?: string;
@@ -56,12 +48,20 @@ interface Rect {
   bottom: number;
 }
 
+interface MaskBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 interface Stroke {
   key: string;
   shape: string;
   pen: string;
   penWidth: number;
   length: number;
+  maskBox: MaskBox;
   color: string;
   under: boolean;
   alpha: number;
@@ -90,7 +90,6 @@ const MIN_MS = 260;
 const MAX_MS = 820;
 const LINE_GAP = 60;
 const PEN_EASE = 'cubic-bezier(0.45, 0.05, 0.25, 1)';
-const MASK_SPAN = 20_000;
 
 function joinClasses(...parts: Array<string | false | undefined>): string {
   return parts.filter(Boolean).join(' ');
@@ -130,6 +129,26 @@ function lengthOf(points: Pt[]) {
     );
   }
   return total;
+}
+
+function boundsOf(points: Pt[], pad: number): MaskBox {
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const [x, y] of points) {
+    if (x < minX) minX = x;
+    if (y < minY) minY = y;
+    if (x > maxX) maxX = x;
+    if (y > maxY) maxY = y;
+  }
+  const p = Math.ceil(pad);
+  return {
+    x: Math.floor(minX - p),
+    y: Math.floor(minY - p),
+    width: Math.max(1, Math.ceil(maxX - minX + p * 2)),
+    height: Math.max(1, Math.ceil(maxY - minY + p * 2)),
+  };
 }
 
 function outline(points: Pt[], widths: number[]) {
@@ -198,6 +217,7 @@ function penStroke(
     pen: polyline(points),
     penWidth: width * 4,
     length: lengthOf(points),
+    maskBox: boundsOf(points, Math.max(16, width * 3 + 8)),
     color,
     under: false,
     alpha: 1,
@@ -220,7 +240,7 @@ function circleStroke(
   const sweep = Math.PI * 2 + 0.45 + rand() * 0.2;
   const drift = 0.05 + rand() * 0.04;
   const wave = wobble(rand, 0.025);
-  const steps = Math.max(48, Math.round((rx + ry) / 3));
+  const steps = Math.max(36, Math.round((rx + ry) / 4));
   const points = sample(steps, (t) => {
     const a = start + sweep * t;
     const grow = 1 - drift / 2 + drift * t + wave(t);
@@ -257,7 +277,7 @@ function boxStroke(
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const nx = -(b[1] - a[1]) / len;
     const ny = (b[0] - a[0]) / len;
-    const steps = Math.max(6, Math.round(len / 8));
+    const steps = Math.max(5, Math.round(len / 10));
     for (let s = side === 0 ? 0 : 1; s <= steps; s++) {
       const t = s / steps;
       const lift = Math.sin(t * Math.PI) * bow;
@@ -300,7 +320,7 @@ function strokesFor(
       const x1 = line.right + 3 + rand() * 3;
       const y0 = line.top + h * 0.08;
       const y1 = line.bottom - h * 0.02;
-      const steps = Math.max(6, Math.round((x1 - x0) / 14));
+      const steps = Math.max(5, Math.round((x1 - x0) / 18));
       const edge = (y: number, wave: (t: number) => number, dx: number) =>
         sample(steps, (t) => [
           x0 + dx + (x1 - x0) * t,
@@ -319,6 +339,7 @@ function strokesFor(
         pen: polyline(pen),
         penWidth: h * 1.8,
         length: lengthOf(pen),
+        maskBox: boundsOf([...upper, ...lower], Math.max(16, h * 0.6)),
         color,
         under: true,
         alpha: 0.42,
@@ -338,7 +359,7 @@ function strokesFor(
         entry.type === 'strike'
           ? line.top + h * 0.56
           : line.bottom + Math.max(1, h * 0.04);
-      const steps = Math.max(8, Math.round((x1 - x0) / 6));
+      const steps = Math.max(7, Math.round((x1 - x0) / 8));
       const points = sample(steps, (t) => [
         x0 + (x1 - x0) * t,
         y + Math.sin(t * Math.PI) * bow + slope * (t - 0.5) + wave(t),
@@ -416,8 +437,10 @@ export function MarkerText({
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [seen, setSeen] = useState(false);
   const [armed, setArmed] = useState(false);
+  const [settled, setSettled] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const measureRef = useRef<() => void>(() => undefined);
+  const lastWidthRef = useRef(0);
+  const rafMeasureRef = useRef(0);
   const onDrawnRef = useRef(onDrawn);
   onDrawnRef.current = onDrawn;
   const maskId = useId().replace(/:/g, '');
@@ -430,6 +453,7 @@ export function MarkerText({
       return;
     }
     const origin = root.getBoundingClientRect();
+    lastWidthRef.current = origin.width;
     const order = Array.from(root.querySelectorAll('[data-mark]'));
     const ordered = [...entries.current.values()].sort(
       (a, b) => order.indexOf(a.el) - order.indexOf(b.el)
@@ -463,15 +487,25 @@ export function MarkerText({
     });
     setStrokes(next);
   }, [gap]);
-  measureRef.current = measure;
+
+  const scheduleMeasure = useCallback(() => {
+    if (rafMeasureRef.current) return;
+    rafMeasureRef.current = window.requestAnimationFrame(() => {
+      rafMeasureRef.current = 0;
+      measure();
+    });
+  }, [measure]);
+
+  const scheduleRef = useRef(scheduleMeasure);
+  scheduleRef.current = scheduleMeasure;
 
   const registry = useRef<Registry>({
     add: (id, entry) => {
       entries.current.set(id, entry);
-      measureRef.current();
+      scheduleRef.current();
       return () => {
         entries.current.delete(id);
-        measureRef.current();
+        scheduleRef.current();
       };
     },
   });
@@ -483,13 +517,24 @@ export function MarkerText({
     }
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(query.matches);
-    const resize = new ResizeObserver(() => measureRef.current());
+    const resize = new ResizeObserver((items) => {
+      const width = items[0]?.contentRect.width ?? root.getBoundingClientRect().width;
+      if (Math.abs(width - lastWidthRef.current) > 0.5) {
+        scheduleRef.current();
+      }
+    });
     resize.observe(root);
-    document.fonts?.ready.then(() => measureRef.current());
+    document.fonts?.ready.then(() => scheduleRef.current());
 
     if (root.getBoundingClientRect().top < window.innerHeight * 0.85) {
       setSeen(true);
-      return () => resize.disconnect();
+      return () => {
+        resize.disconnect();
+        if (rafMeasureRef.current) {
+          cancelAnimationFrame(rafMeasureRef.current);
+          rafMeasureRef.current = 0;
+        }
+      };
     }
 
     const view = new IntersectionObserver(
@@ -505,12 +550,17 @@ export function MarkerText({
     return () => {
       resize.disconnect();
       view.disconnect();
+      if (rafMeasureRef.current) {
+        cancelAnimationFrame(rafMeasureRef.current);
+        rafMeasureRef.current = 0;
+      }
     };
   }, []);
 
   useEffect(() => {
     if (!visible) {
       setArmed(false);
+      setSettled(false);
       return;
     }
     let second = 0;
@@ -534,36 +584,65 @@ export function MarkerText({
     if (!(armed && hasStrokes)) {
       return;
     }
-    const timer = window.setTimeout(
-      () => onDrawnRef.current?.(),
-      reduced ? 0 : totalRef.current
-    );
+    if (reduced) {
+      setSettled(true);
+      onDrawnRef.current?.();
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setSettled(true);
+      onDrawnRef.current?.();
+    }, totalRef.current + 40);
     return () => window.clearTimeout(timer);
   }, [armed, hasStrokes, reduced]);
 
-  const layer = (under: boolean) => (
-    <svg
-      aria-hidden="true"
-      className={joinClasses(
-        'marker-layer',
-        under ? 'marker-layer-under' : 'marker-layer-over'
-      )}
-      height="1"
-      width="1"
-    >
-      {strokes
-        .filter((s) => s.under === under)
-        .map((s) => {
+  const layer = (under: boolean) => {
+    const items = strokes.filter((s) => s.under === under);
+    if (items.length === 0) return null;
+
+    // Before visible, keep ink unrendered without allocating offscreen masks.
+    if (!visible && !armed) return null;
+
+    // Once animation completes, render pure lightweight paths without <mask>.
+    if (settled) {
+      return (
+        <svg
+          aria-hidden="true"
+          className={joinClasses(
+            'marker-layer',
+            under ? 'marker-layer-under' : 'marker-layer-over'
+          )}
+          height="1"
+          width="1"
+        >
+          {items.map((s) => (
+            <path d={s.shape} fill={s.color} fillOpacity={s.alpha} key={s.key} />
+          ))}
+        </svg>
+      );
+    }
+
+    return (
+      <svg
+        aria-hidden="true"
+        className={joinClasses(
+          'marker-layer',
+          under ? 'marker-layer-under' : 'marker-layer-over'
+        )}
+        height="1"
+        width="1"
+      >
+        {items.map((s) => {
           const id = `${maskId}-${s.key}`;
           return (
             <g key={s.key}>
               <mask
-                height={MASK_SPAN}
+                height={s.maskBox.height}
                 id={id}
                 maskUnits="userSpaceOnUse"
-                width={MASK_SPAN}
-                x={-MASK_SPAN / 2}
-                y={-MASK_SPAN / 2}
+                width={s.maskBox.width}
+                x={s.maskBox.x}
+                y={s.maskBox.y}
               >
                 <path
                   d={s.pen}
@@ -591,8 +670,9 @@ export function MarkerText({
             </g>
           );
         })}
-    </svg>
-  );
+      </svg>
+    );
+  };
 
   return (
     <MarkerContext.Provider value={registry.current}>
@@ -605,10 +685,6 @@ export function MarkerText({
   );
 }
 
-/**
- * Interactive notebook wrapper with a subtle "Rewrite marks" button so users
- * can replay the pen & highlighter entrance whenever they want.
- */
 export function ReplayableNote({
   children,
   gap = 130,
