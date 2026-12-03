@@ -7,7 +7,7 @@ import CorporateContactForm from '@/components/corporate/CorporateContactForm';
 export const metadata: Metadata = {
   title: 'H2works | DX推進・AI活用コンサルティング＆Webエンジニアリングスタジオ',
   description:
-    'H2works（エイチツーワークス）は、業務DX推進・生成AI活用支援から、Next.js等を用いたコーポレートWeb制作、既存サイトの静的化（保守コスト見直し）までを一貫して支援する技術スタジオです。',
+    'H2works（エイチツーワークス）は、企業のDX推進・生成AI活用支援から、Next.js等を用いたコーポレートWeb制作、既存サイトの静的化（保守コスト見直し）までを一貫して支援する技術スタジオです。',
   alternates: {
     canonical: '/',
   },
@@ -24,50 +24,33 @@ export default function Home() {
   return (
     <CorporateLayout activePath="/">
       {/* ============================================================ */}
-      {/* HERO SECTION                                                 */}
+      {/* HERO                                                         */}
       {/* ============================================================ */}
-      <section className="corp-hero">
-        <div className="corp-container">
-          <div className="corp-hero-grid">
-            <div className="corp-reveal">
-              <h1 className="corp-hero-title">
-                DX・AIとWeb技術で、
-                <br />
-                事業を前へ進める。
-              </h1>
-              <p className="corp-hero-lead">
-                H2works（エイチツーワークス）は、企業のDX推進・生成AI活用コンサルティングから、モダンなWebサイト制作、既存Web資産の静的化までをエンジニアが一気通貫で支援する技術スタジオです。
+      <section className="studio-hero">
+        <div className="studio-container">
+          <h1 className="studio-hero-title studio-hero-enter">
+            AI実装とWeb設計で、
+            <br />
+            事業の骨格をつくる。
+          </h1>
+
+          <div className="studio-hero-split studio-hero-enter-delay">
+            <div>
+              <p className="studio-hero-lead">
+                H2works（エイチツーワークス）は、業務DX・生成AIの実務導入から、モダンなコーポレートサイト構築、既存Web資産の静的化までをエンジニアが設計から実装まで一貫して手掛けるスタジオです。
               </p>
 
-              <div className="corp-hero-cta">
-                <a href="#contact" className="corp-btn corp-btn-primary">
-                  <span>無料相談・お問い合わせ</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                    <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                  </svg>
+              <div className="studio-hero-actions">
+                <a href="#contact" className="studio-btn studio-btn-primary">
+                  相談をはじめる
                 </a>
-                <Link href="/web" className="corp-btn corp-btn-ghost">
-                  <span>Web静的化LPを見る</span>
+                <Link href="/web" className="studio-link">
+                  Web静的化サービス（初期5万円から）
                 </Link>
-              </div>
-
-              <div className="corp-hero-metrics">
-                <div className="corp-metric-cell">
-                  <div className="corp-metric-value">DX・AI支援</div>
-                  <div className="corp-metric-label">課題整理から実装・定着まで</div>
-                </div>
-                <div className="corp-metric-cell">
-                  <div className="corp-metric-value">Web開発</div>
-                  <div className="corp-metric-label">Next.js・Headless CMS構築</div>
-                </div>
-                <div className="corp-metric-cell">
-                  <div className="corp-metric-value">静的化移行</div>
-                  <div className="corp-metric-label">初期5万円〜の保守見直し</div>
-                </div>
               </div>
             </div>
 
-            <div className="corp-reveal corp-delay-1">
+            <div>
               <CapabilityPanelWidget />
             </div>
           </div>
@@ -75,92 +58,60 @@ export default function Home() {
       </section>
 
       {/* ============================================================ */}
-      {/* SERVICES SECTION                                             */}
+      {/* SERVICES                                                     */}
       {/* ============================================================ */}
-      <section className="corp-section is-surface" id="services">
-        <div className="corp-container">
-          <div className="corp-section-head corp-reveal">
-            <h2 className="corp-section-title">事業内容と支援領域</h2>
-            <p className="corp-section-desc">
-              業務課題の棚卸し・AI導入支援から、コーポレートサイト制作、既存Webサイトの保守コスト最適化まで、フェーズに応じて柔軟に対応します。
+      <section className="studio-section is-stone" id="services">
+        <div className="studio-container">
+          <div className="studio-section-head">
+            <h2 className="studio-h2">事業領域</h2>
+            <p className="studio-lead">
+              業務課題の棚卸しとAI導入支援から、企業サイトの設計・開発、既存サイトの保守コスト削減まで、実務に定着する技術を提供します。
             </p>
           </div>
 
-          <div className="corp-services-layout">
-            <div className="corp-service-flagship corp-reveal">
+          <div className="studio-service-list">
+            <div className="studio-service-row">
               <div>
-                <h3>
-                  DX推進・生成AI活用
-                  <br />
-                  コンサルティング＆実装支援
-                </h3>
-                <div className="corp-service-meta mb-3" style={{ color: '#93c5fd' }}>
-                  コンサルティング〜実装 ／ 個別お見積もり・スポット相談対応
-                </div>
-                <p>
-                  「AIやデジタルツールを導入したいが何から手をつけるべきか分からない」という段階から伴走します。現行業務のボトルネック整理、生成AI（ChatGPT / Claude / Gemini等）の業務組み込み、API連携や自動化スクリプト構築まで、現場で実際に機能する仕組みをつくります。
-                </p>
-                <ul className="corp-service-list">
-                  <li>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#60a5fa" className="mt-1 flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z" />
-                    </svg>
-                    <span>業務フローの棚卸し・ツール選定・PoC（小規模検証）設計</span>
-                  </li>
-                  <li>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#60a5fa" className="mt-1 flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z" />
-                    </svg>
-                    <span>生成AI活用ガイドライン・プロンプト標準化・社内向けワークフロー構築</span>
-                  </li>
-                  <li>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#60a5fa" className="mt-1 flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z" />
-                    </svg>
-                    <span>外部API連携・CI/CDを用いた定型作業の自動パイプライン開発</span>
-                  </li>
-                </ul>
+                <h3>DX推進・生成AI活用支援</h3>
+                <div className="service-scope">課題整理 ／ プロトタイプ実装 ／ 業務自動化</div>
               </div>
-
-              <div className="d-flex flex-wrap gap-3">
-                <a href="#contact" className="corp-btn corp-btn-primary">
-                  <span>DX・AI活用について相談する</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                    <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
-                  </svg>
+              <p>
+                生成AI（ChatGPT・Claude・Gemini等）を社内に導入したいが実務に落とし込めない段階から伴走します。業務フローの可視化、社内向けプロンプト・ワークフロー設計、外部API連携やCI/CDを用いた定型作業の自動パイプライン構築まで、実際に動く仕組みをつくります。
+              </p>
+              <div>
+                <a href="#contact" className="studio-link">
+                  導入を相談する
                 </a>
               </div>
             </div>
 
-            <div className="corp-service-stack">
-              <div className="corp-service-secondary corp-reveal corp-delay-1">
-                <div>
-                  <h3>コーポレートサイト制作・Headless CMS構築</h3>
-                  <div className="corp-service-meta mb-2">新規制作・刷新 ／ 個別お見積もり</div>
-                  <p>
-                    Next.js / TypeScript を採用した企業サイトおよび microCMS 等の Headless CMS 連携を構築。表示速度・構造化SEO・更新のしやすさを備えた長期運用しやすいWeb基盤を設計します。
-                  </p>
-                </div>
-                <div>
-                  <a href="#contact" className="fw-bold text-decoration-none" style={{ color: '#2563eb' }}>
-                    Web制作・CMS導入を相談する →
-                  </a>
-                </div>
+            <div className="studio-service-row">
+              <div>
+                <h3>コーポレートWeb制作・CMS構築</h3>
+                <div className="service-scope">Next.js ／ TypeScript ／ microCMS</div>
               </div>
+              <p>
+                Next.jsとTypeScriptを用いた高速かつ堅牢な企業サイトを一から設計・開発します。お知らせや導入事例を自社で更新できるHeadless CMS（microCMS等）連携を、公開サーバー上に管理画面を持たない安全な静的配信構成で実現します。
+              </p>
+              <div>
+                <a href="#contact" className="studio-link">
+                  制作を相談する
+                </a>
+              </div>
+            </div>
 
-              <div className="corp-service-secondary corp-reveal corp-delay-2">
-                <div>
-                  <h3>既存Webサイト静的化・保守コスト見直し</h3>
-                  <div className="corp-service-meta mb-2">専用パッケージ ／ 初期 50,000円〜・月額 0円〜</div>
-                  <p>
-                    放置されたWordPressの改ざん不安や、Wix・Jimdo等の毎月の固定費を解消する特化サービスです。既存構成を活かしたまま、攻撃対象のない安全な静的HTMLへ移行します。
-                  </p>
-                </div>
-                <div>
-                  <Link href="/web" className="fw-bold text-decoration-none" style={{ color: '#2563eb' }}>
-                    静的化サービスLP（料金・比較表）を見る →
-                  </Link>
-                </div>
+            <div className="studio-service-row">
+              <div>
+                <h3>既存サイトの静的化移行</h3>
+                <div className="service-scope">初期50,000円から ／ 月額0円または500円</div>
+              </div>
+              <p>
+                アップデートが止まったWordPressの改ざんリスクや、Wix・Jimdo等の毎月の固定費を解消する特化サービスです。現在の文章や構成、独自ドメインを引き継いだまま、攻撃される隙のない静的HTMLサイトへ安全にお引越しします。
+              </p>
+              <div>
+                <Link href="/web" className="studio-link">
+                  詳細と料金表を見る
+                </Link>
               </div>
             </div>
           </div>
@@ -168,47 +119,51 @@ export default function Home() {
       </section>
 
       {/* ============================================================ */}
-      {/* STRENGTHS SECTION                                            */}
+      {/* PHILOSOPHY / STRENGTHS                                       */}
       {/* ============================================================ */}
-      <section className="corp-section is-white" id="strengths">
-        <div className="corp-container">
-          <div className="corp-strengths-split">
-            <div className="corp-strengths-aside corp-reveal">
-              <h2 className="corp-section-title">H2worksが選ばれる4つの理由</h2>
-              <p className="corp-section-desc mb-4">
-                「作って終わり」「提案して終わり」にしない。ビジネスの実態に合った現実的な技術選定と、エンジニア直対応の機動力で価値を届けます。
+      <section className="studio-section is-base" id="strengths">
+        <div className="studio-container">
+          <div className="studio-philosophy-grid">
+            <div className="studio-sticky-col">
+              <h2 className="studio-h2 mb-3">
+                提案書ではなく、
+                <br />
+                動く仕組みで応える。
+              </h2>
+              <p className="studio-lead mb-4">
+                企画の相談と実装が分断されないからこそ、ビジネスの実態に合った現実的な技術選定とスピードを両立できます。
               </p>
-              <a href="#contact" className="corp-btn corp-btn-ghost">
-                まずは課題を相談する
+              <a href="#contact" className="studio-btn studio-btn-outline">
+                課題を相談する
               </a>
             </div>
 
-            <div className="corp-strengths-stack">
-              <div className="corp-strength-block corp-reveal">
-                <h3>課題整理から実装・自動化まで一気通貫</h3>
+            <div className="studio-principles">
+              <div className="studio-principle-item">
+                <h3>設計から実装まで一気通貫</h3>
                 <p>
-                  企画書や提案資料を作るだけでなく、エンジニア自身がAIワークフローの試作、API連携、Webフロントエンドの実装まで直接担当します。意思決定から検証・本番稼働までのリードタイムを大幅に短縮できます。
+                  提案資料を作成して終わりではなく、エンジニア自身がAIワークフローの検証、API連携、Webフロントエンドの実装まで直接担当し、検証から公開までの時間を短縮します。
                 </p>
               </div>
 
-              <div className="corp-strength-block corp-reveal corp-delay-1">
-                <h3>現場で定着するシンプルな仕組みづくり</h3>
+              <div className="studio-principle-item">
+                <h3>現場に残るシンプルな構造</h3>
                 <p>
-                  過剰に複雑なシステムや、維持に専門人材が必要な構成は作りません。日々の業務フローに無理なく馴染み、公開後・導入後の保守手間やサブスクリプション固定費を抑えられる構成を設計します。
+                  維持に専任担当が必要な過度に複雑なシステムは作りません。日々の業務フローに無理なく馴染み、導入後の保守負荷と不要な固定費を抑えた設計を徹底します。
                 </p>
               </div>
 
-              <div className="corp-strength-block corp-reveal corp-delay-2">
-                <h3>長期運用と安全性を重視した技術選定</h3>
+              <div className="studio-principle-item">
+                <h3>長期運用を見据えた安全性</h3>
                 <p>
-                  Next.js や Cloudflare Pages などのサーバーレス基盤を軸に、障害点が少なく高速で壊れにくいアーキテクチャを採用。セキュリティリスクと将来の運用コストを見据えた堅実な基盤を提供します。
+                  静的配信基盤やサーバーレス構成を軸に、障害点や攻撃面の少ないアーキテクチャを選定。公開後にメンテナンス不全へ陥らない堅実なWeb基盤を提供します。
                 </p>
               </div>
 
-              <div className="corp-strength-block corp-reveal corp-delay-3">
-                <h3>スモールスタートと柔軟な法人取引対応</h3>
+              <div className="studio-principle-item">
+                <h3>スモールスタートと法人対応</h3>
                 <p>
-                  「まずは1業務だけAIで自動化したい」「小規模なPoCから試したい」といったスモールスタートにも対応。秘密保持契約（NDA）締結、お見積書・請求書発行（銀行振込）など法人手続きにも柔軟に対応します。
+                  1つの定型業務の自動化や小規模な検証（PoC）から着手できます。秘密保持契約（NDA）締結や請求書払いなど、法人取引に必要な手続きにも柔軟に対応します。
                 </p>
               </div>
             </div>
@@ -217,122 +172,68 @@ export default function Home() {
       </section>
 
       {/* ============================================================ */}
-      {/* WORKS & PRODUCTS SECTION                                     */}
+      {/* WORKS                                                        */}
       {/* ============================================================ */}
-      <section className="corp-section is-dark" id="works">
-        <div className="corp-container">
-          <div className="corp-section-head corp-reveal">
-            <h2 className="corp-section-title">開発実績・自社プロダクト</h2>
-            <p className="corp-section-desc">
-              自動化パイプラインの設計からモダンフロントエンド開発、企業のWeb運用コスト削減パッケージまで、実運用に基づく技術資産を公開しています。
+      <section className="studio-section is-dark" id="works">
+        <div className="studio-container">
+          <div className="studio-section-head">
+            <h2 className="studio-h2">開発実績と公開リソース</h2>
+            <p className="studio-lead">
+              自動化パイプラインの構築からモダンフロントエンド基盤、企業のWeb運用見直しパッケージまで、実運用に基づく技術資産を公開しています。
             </p>
           </div>
 
-          <div className="corp-works-list">
-            <div className="corp-work-row corp-reveal">
-              <div className="corp-work-preview" data-ui="true" aria-hidden="true">
-                <div className="corp-work-preview-bar">
-                  <span>News Archive CI</span>
-                  <span style={{ color: '#60a5fa' }}>AUTOMATED</span>
-                </div>
-                <div className="corp-work-preview-cells">
-                  <div className="corp-work-preview-cell">
-                    <div style={{ color: '#94a3b8' }}>更新方式</div>
-                    <div className="fw-bold">API自動生成</div>
-                  </div>
-                  <div className="corp-work-preview-cell">
-                    <div style={{ color: '#94a3b8' }}>運用サーバー</div>
-                    <div className="fw-bold">管理不要</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="corp-work-body">
+          <div className="studio-works-index">
+            <div className="studio-work-item">
+              <div>
                 <h3>News Archive &amp; Automated Pipeline</h3>
-                <p>
-                  外部API連携とCI/CDを組み合わせた自動情報収集・静的アーカイブ生成システム。サーバー管理なしで定期更新が完結するサーバーレス業務自動化モデルとして構築・運用しています。
-                </p>
-                <div className="corp-work-tags">自動化システム ／ API連携・CI/CD</div>
+                <div className="work-domain">自動化システム ／ API連携・CI/CD</div>
               </div>
-
+              <p>
+                外部API連携とCI/CDを組み合わせた自動情報収集・静的アーカイブ生成システム。サーバー管理なしで定期更新が完結するサーバーレス業務自動化モデルとして構築・運用しています。
+              </p>
               <div>
                 <a
                   href="https://news-archive.h2works.xyz/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="corp-btn corp-btn-ghost-dark"
+                  className="studio-btn studio-btn-outline-light"
                 >
-                  外部サイトを開く
+                  サイトを開く
                 </a>
               </div>
             </div>
 
-            <div className="corp-work-row corp-reveal corp-delay-1">
-              <div className="corp-work-preview" data-ui="true" aria-hidden="true">
-                <div className="corp-work-preview-bar">
-                  <span>Template Library</span>
-                  <span style={{ color: '#60a5fa' }}>PUBLIC</span>
-                </div>
-                <div className="corp-work-preview-cells">
-                  <div className="corp-work-preview-cell">
-                    <div style={{ color: '#94a3b8' }}>構成基盤</div>
-                    <div className="fw-bold">Next.js SSG</div>
-                  </div>
-                  <div className="corp-work-preview-cell">
-                    <div style={{ color: '#94a3b8' }}>品質基準</div>
-                    <div className="fw-bold">レスポンシブ</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="corp-work-body">
+            <div className="studio-work-item">
+              <div>
                 <h3>Template Library</h3>
-                <p>
-                  モダンフロントエンド技術を活用したWebテンプレート集。制作スピードとデザイン再現性、アクセシビリティ基準を高めるためのオープンリソースとして構築・運用しています。
-                </p>
-                <div className="corp-work-tags">自社プロダクト ／ Next.js・静的コンポーネント</div>
+                <div className="work-domain">Webリソース ／ Next.js SSG</div>
               </div>
-
+              <p>
+                モダンフロントエンド技術を活用したWebテンプレート集。制作スピードとデザイン再現性、アクセシビリティ基準を高めるためのオープンリソースとして構築・運用しています。
+              </p>
               <div>
                 <a
                   href="https://template-library.h2works.xyz/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="corp-btn corp-btn-ghost-dark"
+                  className="studio-btn studio-btn-outline-light"
                 >
-                  外部サイトを開く
+                  サイトを開く
                 </a>
               </div>
             </div>
 
-            <div className="corp-work-row corp-reveal corp-delay-2">
-              <div className="corp-work-preview" data-ui="true" aria-hidden="true">
-                <div className="corp-work-preview-bar">
-                  <span>Static Edge Bundle</span>
-                  <span style={{ color: '#60a5fa' }}>SERVICE LP</span>
-                </div>
-                <div className="corp-work-preview-cells">
-                  <div className="corp-work-preview-cell">
-                    <div style={{ color: '#94a3b8' }}>初期費用</div>
-                    <div className="fw-bold">5万円〜</div>
-                  </div>
-                  <div className="corp-work-preview-cell">
-                    <div style={{ color: '#94a3b8' }}>維持費</div>
-                    <div className="fw-bold">月額0円〜</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="corp-work-body">
-                <h3>法人Webサイト静的化・保守見直しパッケージ</h3>
-                <p>
-                  放置WordPressやノーコードサイトからの安全な静的HTML移行サービス。比較表・詳細料金・導入フロー・無料デモ診断を備えた専用サービスページを公開しています。
-                </p>
-                <div className="corp-work-tags">特化パッケージ ／ WordPress・Wix移行</div>
-              </div>
-
+            <div className="studio-work-item">
               <div>
-                <Link href="/web" className="corp-btn corp-btn-primary">
+                <h3>法人Webサイト静的化パッケージ</h3>
+                <div className="work-domain">特化サービス ／ 初期5万円から</div>
+              </div>
+              <p>
+                放置WordPressやノーコードサイトからの安全な静的HTML移行サービス。他社比較表・料金体系・導入フロー・無料デモ診断を備えた専用ページを公開しています。
+              </p>
+              <div>
+                <Link href="/web" className="studio-btn studio-btn-accent">
                   サービスLPを見る
                 </Link>
               </div>
@@ -342,20 +243,20 @@ export default function Home() {
       </section>
 
       {/* ============================================================ */}
-      {/* COMPANY SECTION (MINIMAL)                                    */}
+      {/* COMPANY (MINIMAL LEDGER)                                     */}
       {/* ============================================================ */}
-      <section className="corp-section is-white" id="company" style={{ paddingBlock: 'clamp(3.5rem, 6vw, 4.75rem)' }}>
-        <div className="corp-container">
-          <div className="corp-company-grid">
-            <div className="corp-reveal">
-              <h2 className="corp-section-title">事業者概要</h2>
-              <p className="corp-section-desc mb-0">
+      <section className="studio-section is-base" id="company" style={{ paddingBlock: 'clamp(3.5rem, 6vw, 5rem)' }}>
+        <div className="studio-container">
+          <div className="studio-company-grid">
+            <div>
+              <h2 className="studio-h2 mb-3">事業者概要</h2>
+              <p className="studio-lead">
                 企画・技術選定から実装・運用支援まで、代表エンジニアが一貫して対応します。
               </p>
             </div>
 
-            <div className="corp-company-table-wrap corp-reveal corp-delay-1">
-              <table className="corp-company-table">
+            <div>
+              <table className="studio-ledger">
                 <tbody>
                   <tr>
                     <th>屋号</th>
@@ -377,7 +278,7 @@ export default function Home() {
                     <th>連絡先・法務</th>
                     <td>
                       info@h2works.xyz ／{' '}
-                      <Link href="/legal" className="fw-semibold text-decoration-underline" style={{ color: '#2563eb' }}>
+                      <Link href="/legal" className="studio-link">
                         特定商取引法に基づく表記
                       </Link>
                     </td>
@@ -390,44 +291,44 @@ export default function Home() {
       </section>
 
       {/* ============================================================ */}
-      {/* CONTACT SECTION                                              */}
+      {/* CONTACT                                                      */}
       {/* ============================================================ */}
-      <section className="corp-section is-surface" id="contact">
-        <div className="corp-container">
-          <div className="corp-section-head corp-reveal">
-            <h2 className="corp-section-title">お問い合わせ・ご相談</h2>
-            <p className="corp-section-desc">
+      <section className="studio-section is-stone" id="contact">
+        <div className="studio-container">
+          <div className="studio-section-head">
+            <h2 className="studio-h2">お問い合わせ</h2>
+            <p className="studio-lead">
               DX推進や生成AI活用の進め方、業務自動化、新規Webサイト構築から既存サイトの静的化まで、課題が固まりきっていない段階でもお気軽にご相談ください。
             </p>
           </div>
 
-          <div className="corp-contact-grid">
-            <div className="corp-contact-info corp-reveal">
-              <div className="corp-contact-point">
-                <div className="point-title">通常24時間以内にエンジニアが直接返信</div>
-                <p className="point-text">
+          <div className="studio-contact-grid">
+            <div className="studio-contact-notes">
+              <div className="studio-contact-note">
+                <div className="note-title">通常24時間以内にエンジニアが直接返信</div>
+                <p>
                   営業担当を挟まず、設計・実装を担当する代表エンジニアが実現方法や概算スケジュールを直接お答えします。
                 </p>
               </div>
-              <div className="corp-contact-point">
-                <div className="point-title">スモールスタート・PoCから相談可能</div>
-                <p className="point-text">
-                  「1つの定型業務をAIで試してみたい」「まずは現状の相談だけしたい」といった段階から柔軟に対応します。
+              <div className="studio-contact-note">
+                <div className="note-title">小規模な検証（PoC）からのご相談にも対応</div>
+                <p>
+                  「1つの定型業務をAIで試したい」「まずは現状を整理したい」といった段階から柔軟にご提案します。
                 </p>
               </div>
-              <div className="corp-contact-point">
-                <div className="point-title">直接メール・特化サービス案内</div>
-                <p className="point-text">
+              <div className="studio-contact-note">
+                <div className="note-title">直接メール・静的化のご相談</div>
+                <p>
                   info@h2works.xyz 宛てのメール、または既存サイトの静的化をご検討の方は{' '}
-                  <Link href="/web" className="fw-semibold text-decoration-underline" style={{ color: '#2563eb' }}>
-                    Web静的化LP（料金・比較詳細）
+                  <Link href="/web" className="studio-link">
+                    Web静的化サービスLP
                   </Link>{' '}
                   もご覧ください。
                 </p>
               </div>
             </div>
 
-            <div className="corp-form-box corp-reveal corp-delay-1">
+            <div className="studio-form-panel">
               <CorporateContactForm />
             </div>
           </div>

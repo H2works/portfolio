@@ -52,7 +52,7 @@ export default function CorporateContactForm() {
         message: payloadMessage,
       });
 
-      setSuccessMessage('お問い合わせありがとうございます。内容を確認の上、通常24時間以内に担当よりご返信いたします。');
+      setSuccessMessage('送信を受け付けました。内容を確認の上、通常24時間以内に担当よりご返信いたします。');
       setName('');
       setCompany('');
       setEmail('');
@@ -100,7 +100,7 @@ export default function CorporateContactForm() {
 
         <div className="col-12 col-md-6">
           <label htmlFor="corpCompany" className="form-label fw-bold small text-dark">
-            貴社名・屋号 <span className="text-secondary fw-normal">（任意）</span>
+            貴社名・屋号（任意）
           </label>
           <input
             type="text"
@@ -131,7 +131,7 @@ export default function CorporateContactForm() {
 
         <div className="col-12 col-md-6">
           <label htmlFor="corpSiteUrl" className="form-label fw-bold small text-dark">
-            現在のWebサイトURL <span className="text-secondary fw-normal">（任意）</span>
+            現在のWebサイトURL（任意）
           </label>
           <input
             type="url"
@@ -158,7 +158,7 @@ export default function CorporateContactForm() {
             <option value="DX推進・業務自動化のご相談">DX推進・業務自動化のご相談</option>
             <option value="生成AI活用コンサルティング・社内導入支援">生成AI活用コンサルティング・社内導入支援</option>
             <option value="コーポレートサイト制作・Headless CMS導入">コーポレートサイト制作・Headless CMS導入</option>
-            <option value="Webサイト静的化・保守コスト見直し">Webサイト静的化・保守コスト見直し（/web）</option>
+            <option value="Webサイト静的化・保守コスト見直し">Webサイト静的化・保守コスト見直し</option>
             <option value="その他のお問い合わせ">その他のお問い合わせ</option>
           </select>
         </div>
@@ -198,10 +198,10 @@ export default function CorporateContactForm() {
         <div className="col-12 pt-2">
           <button
             type="submit"
-            className="corp-btn corp-btn-primary w-100"
+            className="studio-btn studio-btn-primary w-100"
             disabled={isLoading}
           >
-            {isLoading ? '送信しています...' : 'この内容で相談する'}
+            {isLoading ? '送信中...' : '相談内容を送信する'}
           </button>
         </div>
       </div>

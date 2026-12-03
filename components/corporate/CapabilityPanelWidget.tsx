@@ -2,104 +2,71 @@
 
 import { useState } from 'react';
 
-type CapabilityId = 'dx-ai' | 'web-eng' | 'automation';
+type CapabilityId = 'dx-ai' | 'web-eng' | 'static-ops';
 
-interface CapabilityData {
+interface CapabilityItem {
   id: CapabilityId;
-  tabLabel: string;
-  headline: string;
-  targetLabel: string;
-  deliverableLabel: string;
-  targetValue: string;
-  deliverableValue: string;
+  title: string;
   summary: string;
+  meta: string;
 }
 
-const CAPABILITIES: CapabilityData[] = [
+const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'dx-ai',
-    tabLabel: 'DX・AI活用',
-    headline: '業務整理から生成AIの実務定着まで伴走',
-    targetLabel: '主な支援対象',
-    deliverableLabel: '支援アプローチ',
-    targetValue: '業務効率化・社内活用',
-    deliverableValue: '要件整理＋プロト実装',
+    title: 'DX推進・生成AI活用支援',
     summary:
-      '生成AI（ChatGPT / Claude / Gemini等）の導入支援、プロンプト・業務フロー標準化、社内ドキュメント活用や既存業務とのAPI連携まで、現場で実際に使われる仕組みを構築します。',
+      '業務フローの棚卸しから、ChatGPT・Claude・Gemini等の実務定着、社内情報検索や定型処理のAPI自動化までを要件定義とプロトタイプ実装の両輪で伴走します。',
+    meta: '対応領域：業務診断 / 生成AIワークフロー設計 / API・CI自動化',
   },
   {
     id: 'web-eng',
-    tabLabel: 'Web設計・開発',
-    headline: '高速・堅牢な企業サイトとCMS基盤を構築',
-    targetLabel: '主要技術スタック',
-    deliverableLabel: '設計基準',
-    targetValue: 'Next.js / TypeScript',
-    deliverableValue: '高速表示・SEO標準',
+    title: 'コーポレートWeb制作・CMS構築',
     summary:
-      'コーポレートサイトの新規制作・刷新から、microCMS等を用いたHeadless CMS連携まで対応。表示速度とセキュリティを両立した長期運用しやすいWeb基盤を提供します。',
+      'Next.jsとTypeScriptを軸に、表示速度・検索構造・保守性を備えた企業サイトやHeadless CMS（microCMS等）連携を構築します。',
+    meta: '技術基盤：Next.js / TypeScript / microCMS / Cloudflare Pages',
   },
   {
-    id: 'automation',
-    tabLabel: '自動化・静的化',
-    headline: 'API連携と静的配信で運用負荷を最小化',
-    targetLabel: '対応領域',
-    deliverableLabel: '維持コスト設計',
-    targetValue: 'CI/CD・静的移行',
-    deliverableValue: '固定費・保守手間圧縮',
+    id: 'static-ops',
+    title: '既存サイト静的化・保守コスト見直し',
     summary:
-      '定型データ収集や配信の自動化パイプライン構築、さらに放置WordPressやノーコードサイトの安全な静的HTML移行（専用LPあり）まで、維持費と運用負担を減らす設計を行います。',
+      '更新が止まったWordPressや月額費用の高いノーコードサイトを、ログイン画面やデータベースを持たない安全な静的HTMLへ移行します。',
+    meta: '専門サービス：初期50,000円から・月額0円または500円（専用LPにて詳細公開）',
   },
 ];
 
 export default function CapabilityPanelWidget() {
-  const [selected, setSelected] = useState<CapabilityId>('dx-ai');
-  const active = CAPABILITIES.find((c) => c.id === selected) || CAPABILITIES[0];
+  const [activeId, setActiveId] = useState<CapabilityId>('dx-ai');
 
   return (
-    <div className="corp-ui-panel" data-ui="true" aria-label="H2works 支援領域サマリー">
-      <div className="d-flex align-items-center justify-content-between mb-3">
-        <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#ffffff' }}>
-          H2works 支援領域
-        </span>
-        <span style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
-          領域を選択して確認
-        </span>
-      </div>
-
-      <div className="corp-ui-tabs" role="tablist" aria-label="支援領域の切り替え">
-        {CAPABILITIES.map((cap) => (
-          <button
-            key={cap.id}
-            type="button"
-            role="tab"
-            aria-selected={selected === cap.id}
-            className={`corp-ui-tab ${selected === cap.id ? 'is-active' : ''}`}
-            onClick={() => setSelected(cap.id)}
+    <div className="studio-cap-index" aria-label="H2works 支援領域">
+      {CAPABILITIES.map((item) => {
+        const isOpen = activeId === item.id;
+        return (
+          <div
+            key={item.id}
+            className={`studio-cap-item ${isOpen ? 'is-active' : ''}`}
           >
-            {cap.tabLabel}
-          </button>
-        ))}
-      </div>
-
-      <div className="corp-ui-note mb-3" style={{ backgroundColor: '#16223a' }}>
-        <div style={{ fontWeight: 700, color: '#ffffff', marginBottom: '0.35rem' }}>
-          {active.headline}
-        </div>
-        <div style={{ fontSize: '0.9rem', color: '#cbd5e1', lineHeight: 1.65 }}>
-          {active.summary}
-        </div>
-      </div>
-
-      <div className="corp-ui-stat-grid mb-0">
-        <div className="corp-ui-stat">
-          <div className="corp-ui-stat-label">{active.targetLabel}</div>
-          <div className="corp-ui-stat-val is-accent">{active.targetValue}</div>
-        </div>
-        <div className="corp-ui-stat">
-          <div className="corp-ui-stat-label">{active.deliverableLabel}</div>
-          <div className="corp-ui-stat-val">{active.deliverableValue}</div>
-        </div>
-      </div>
+            <button
+              type="button"
+              className="studio-cap-trigger"
+              aria-expanded={isOpen}
+              onClick={() => setActiveId(item.id)}
+            >
+              <span className="studio-cap-title">{item.title}</span>
+              <span className="studio-cap-state">{isOpen ? '選択中' : '詳しく'}</span>
+            </button>
+            <div className="studio-cap-panel">
+              <div className="studio-cap-panel-inner">
+                <div className="studio-cap-body">
+                  <p className="mb-0">{item.summary}</p>
+                  <div className="studio-cap-meta">{item.meta}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

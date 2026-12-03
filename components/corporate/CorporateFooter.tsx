@@ -2,27 +2,27 @@ import Link from 'next/link';
 
 export default function CorporateFooter() {
   return (
-    <footer className="corp-footer">
-      <div className="corp-container">
-        <div className="corp-footer-grid">
+    <footer className="studio-footer">
+      <div className="studio-container">
+        <div className="studio-footer-grid">
           <div>
-            <div className="corp-footer-brand">H2works</div>
-            <p className="mb-3" style={{ maxWidth: '34ch', color: '#cbd5e1', fontSize: '0.9375rem', lineHeight: 1.7 }}>
-              DX推進・生成AI活用支援から、Webサイト制作・静的化・フロントエンド開発までを一貫して支援する技術スタジオです。
+            <div className="studio-footer-brand">H2works</div>
+            <p className="mb-3" style={{ maxWidth: '34ch', color: '#b4bcc7', fontSize: '0.9375rem', lineHeight: 1.75 }}>
+              DX推進・生成AI活用支援から、Webサイト制作・静的HTML移行までを一貫して手掛けるエンジニアリングスタジオです。
             </p>
-            <div style={{ fontSize: '0.875rem', color: '#94a3b8' }}>
+            <div style={{ fontSize: '0.9375rem', color: '#fafafa' }}>
               info@h2works.xyz
             </div>
           </div>
 
           <div>
-            <div className="corp-footer-heading">コンテンツ</div>
-            <ul className="corp-footer-links">
+            <div className="studio-footer-heading">ページ構成</div>
+            <ul className="studio-footer-links">
               <li>
                 <Link href="/">トップページ</Link>
               </li>
               <li>
-                <Link href="/#services">事業内容</Link>
+                <Link href="/#services">事業領域</Link>
               </li>
               <li>
                 <Link href="/#works">開発実績</Link>
@@ -37,13 +37,13 @@ export default function CorporateFooter() {
           </div>
 
           <div>
-            <div className="corp-footer-heading">お問い合わせ・法務</div>
-            <ul className="corp-footer-links">
+            <div className="studio-footer-heading">ご相談・法務</div>
+            <ul className="studio-footer-links">
               <li>
-                <Link href="/#contact">お問い合わせフォーム</Link>
+                <Link href="/#contact">お問い合わせ</Link>
               </li>
               <li>
-                <Link href="/web#contact">サイト静的化の無料診断</Link>
+                <Link href="/web#contact">静的化サイト診断</Link>
               </li>
               <li>
                 <Link href="/legal">特定商取引法に基づく表記</Link>
@@ -62,11 +62,11 @@ export default function CorporateFooter() {
           </div>
         </div>
 
-        <div className="corp-footer-bottom">
+        <div className="studio-footer-bottom">
           <div>
-            お問い合わせフォームでご提供いただく個人情報は、回答およびご連絡の目的以外には使用いたしません。
+            フォームよりお預かりした個人情報は、お問い合わせへの回答・連絡のみに利用します。
           </div>
-          <div>© {new Date().getFullYear()} H2works. All Rights Reserved.</div>
+          <div>© {new Date().getFullYear()} H2works</div>
         </div>
       </div>
     </footer>

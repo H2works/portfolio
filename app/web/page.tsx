@@ -25,9 +25,9 @@ export default function WebServicePage() {
         {/* HERO SECTION                                                 */}
         {/* ============================================================ */}
         <section className="hero-section">
-          <div className="corp-container">
-            <div className="row align-items-center g-5">
-              <div className="col-12 col-lg-7 corp-reveal">
+          <div className="studio-container">
+            <div className="row align-items-center g-4">
+              <div className="col-12 col-lg-7 studio-hero-enter">
                 <h1 className="hero-title">
                   放置WordPressから、
                   <br />
@@ -42,42 +42,30 @@ export default function WebServicePage() {
                 <div className="hero-cta-group">
                   <a
                     href="#contact"
-                    className="corp-btn corp-btn-primary"
+                    className="studio-btn studio-btn-primary"
                   >
-                    <span>無料相談・デモ作成を依頼する</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-                      <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
-                    </svg>
+                    無料相談・デモ作成を依頼する
                   </a>
                   <a
                     href="#pricing"
-                    className="corp-btn corp-btn-ghost"
+                    className="studio-link"
                   >
-                    <span>料金プランを見る（初期5万円〜）</span>
+                    料金プランを見る（初期5万円から）
                   </a>
                 </div>
 
-                <div className="hero-microcopy mt-3 text-secondary d-flex align-items-center" style={{ fontSize: '0.9375rem' }}>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#2563eb" className="me-2 flex-shrink-0" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
-                  </svg>
-                  <span>ご契約前に表示速度やスマホ表示を確認できる「無料デモサイト作成」も受付中</span>
+                <div className="mt-3 text-secondary" style={{ fontSize: '0.9375rem' }}>
+                  ご契約前に表示速度やスマホ表示を確認できる「無料デモサイト作成」も受付中
                 </div>
 
                 <div className="hero-guarantees">
-                  <div className="guarantee-item">
-                    <span>改ざん・乗っ取りリスクゼロ</span>
-                  </div>
-                  <div className="guarantee-item">
-                    <span>月額維持費 0円〜500円</span>
-                  </div>
-                  <div className="guarantee-item">
-                    <span>HTML直接配信で瞬時に表示</span>
-                  </div>
+                  <div className="guarantee-item">改ざん・乗っ取りリスクゼロ</div>
+                  <div className="guarantee-item">月額維持費 0円〜500円</div>
+                  <div className="guarantee-item">HTML直接配信で瞬時に表示</div>
                 </div>
               </div>
 
-              <div className="col-12 col-lg-5 corp-reveal corp-delay-1">
+              <div className="col-12 col-lg-5 studio-hero-enter-delay">
                 <MigrationIllustration />
               </div>
             </div>
@@ -98,8 +86,8 @@ export default function WebServicePage() {
         {/* PROBLEM SECTION                                              */}
         {/* ============================================================ */}
         <section className="section-padding problem-section" id="problem">
-          <div className="corp-container">
-            <div className="section-header corp-reveal">
+          <div className="studio-container">
+            <div className="section-header">
               <h2 className="section-title">こんな「モヤモヤ」を抱えていませんか？</h2>
               <p className="section-subtitle">
                 昔作ったまま放置されているサイトや、何となく契約している有料ノーコードツールには、多くのムダと危険が潜んでいます。
@@ -178,8 +166,8 @@ export default function WebServicePage() {
         {/* HOW IT WORKS / SECURITY MECHANISM                            */}
         {/* ============================================================ */}
         <section className="section-padding mechanism-section" id="security">
-          <div className="corp-container">
-            <div className="section-header corp-reveal">
+          <div className="studio-container">
+            <div className="section-header">
               <h2 className="section-title">なぜ「静的HTML」なら絶対に攻撃されないのか？<sup>※</sup></h2>
               <p className="section-subtitle">
                 「セキュリティ対策を頑張る」のではなく、「攻撃できる場所そのものを無くす」という根本的な解決策です。
@@ -193,16 +181,13 @@ export default function WebServicePage() {
                   <h3 className="mechanism-title">常にハッカーから狙われる仕組み</h3>
                   <ul className="mechanism-list">
                     <li>
-                      <span className="bullet text-danger">•</span>
-                      <span><strong>ネット上にログイン画面とデータベースが常に露出</strong>しており、不正アクセスの標的にされやすい。</span>
+                      <strong>ネット上にログイン画面とデータベースが常に露出</strong>しており、不正アクセスの標的にされやすい。
                     </li>
                     <li>
-                      <span className="bullet text-danger">•</span>
-                      <span>更新をサボると<strong>古いプラグインの脆弱性からサイトを改ざん</strong>され、スパムメールの送信台に悪用される。</span>
+                      更新をサボると<strong>古いプラグインの脆弱性からサイトを改ざん</strong>され、スパムメールの送信台に悪用される。
                     </li>
                     <li>
-                      <span className="bullet text-danger">•</span>
-                      <span>訪問者がアクセスするたびにサーバー内で重い処理が走り、<strong>表示が遅くサーバーダウンしやすい</strong>。</span>
+                      訪問者がアクセスするたびにサーバー内で重い処理が走り、<strong>表示が遅くサーバーダウンしやすい</strong>。
                     </li>
                   </ul>
                 </div>
@@ -214,16 +199,13 @@ export default function WebServicePage() {
                   <h3 className="mechanism-title">攻撃する場所そのものがない仕組み</h3>
                   <ul className="mechanism-list">
                     <li>
-                      <span className="bullet text-success">•</span>
-                      <span>ネット上には<strong>「完成したただのHTMLファイル」</strong>を配るだけ。裏口（ログイン画面やDB）が物理的に存在しません。</span>
+                      ネット上には<strong>「完成したただのHTMLファイル」</strong>を配るだけ。裏口（ログイン画面やDB）が物理的に存在しません。
                     </li>
                     <li>
-                      <span className="bullet text-success">•</span>
-                      <span>侵入できる隙がないため、<strong>放置しても改ざん・乗っ取りのリスクは実質ゼロ<sup>※</sup></strong>。面倒なセキュリティ更新も不要です。</span>
+                      侵入できる隙がないため、<strong>放置しても改ざん・乗っ取りのリスクは実質ゼロ<sup>※</sup></strong>。面倒なセキュリティ更新も不要です。
                     </li>
                     <li>
-                      <span className="bullet text-success">•</span>
-                      <span>サーバー側で計算しないため、<strong>スマホでも一瞬でパッと開く驚異的な軽さ</strong>を実現します。</span>
+                      サーバー側で計算しないため、<strong>スマホでも一瞬でパッと開く驚異的な軽さ</strong>を実現します。
                     </li>
                   </ul>
                 </div>
@@ -240,15 +222,15 @@ export default function WebServicePage() {
         {/* COMPARISON TABLE SECTION                                     */}
         {/* ============================================================ */}
         <section className="section-padding comparison-section" id="comparison">
-          <div className="corp-container">
-            <div className="section-header corp-reveal">
+          <div className="studio-container">
+            <div className="section-header">
               <h2 className="section-title">WordPress・ノーコードツールとの徹底比較</h2>
               <p className="section-subtitle">
                 「安全性」「月々の固定費」「表示スピード」の違いを一目でご確認ください。
               </p>
             </div>
 
-            <div className="comparison-table-wrapper corp-reveal">
+            <div className="comparison-table-wrapper">
               <table className="table align-middle">
                 <thead>
                   <tr>
@@ -337,8 +319,8 @@ export default function WebServicePage() {
         {/* FEATURES SECTION                                             */}
         {/* ============================================================ */}
         <section className="section-padding features-section" id="features">
-          <div className="corp-container">
-            <div className="section-header corp-reveal">
+          <div className="studio-container">
+            <div className="section-header">
               <h2 className="section-title">H2worksが選ばれる4つの強み</h2>
               <p className="section-subtitle">
                 「安全・速い・安い」をすべて同時に成立させられる理由があります。
@@ -389,8 +371,8 @@ export default function WebServicePage() {
         {/* PRICING PLANS SECTION                                        */}
         {/* ============================================================ */}
         <section className="section-padding pricing-section" id="pricing">
-          <div className="corp-container">
-            <div className="section-header corp-reveal">
+          <div className="studio-container">
+            <div className="section-header">
               <h2 className="section-title">明朗会計な料金プラン（初期費用と運用費）</h2>
               <p className="section-subtitle">
                 初期費用と月々のランニングコストを完全に分離し、不要な費用が一切発生しない透明な料金体系をとっています。
@@ -443,7 +425,7 @@ export default function WebServicePage() {
                     <div className="plan-disclaimer">
                       ※まったく同じデザインを100%保証するものではありません（崩れやすい古いコードや過剰なアニメーションを整理し、最新ブラウザやスマホに最適化して再現します）。
                     </div>
-                    <a href="#contact" className="btn btn-primary w-100 py-3 fw-bold" style={{ backgroundColor: '#2563eb', borderColor: '#2563eb' }}>
+                    <a href="#contact" className="studio-btn studio-btn-primary w-100">
                       この基本プランで相談する（5万円）
                     </a>
                   </div>
@@ -549,19 +531,20 @@ export default function WebServicePage() {
         {/* FLOW SECTION                                                 */}
         {/* ============================================================ */}
         <section className="section-padding flow-section" id="flow">
-          <div className="corp-container">
-            <div className="section-header corp-reveal">
+          <div className="studio-container">
+            <div className="section-header">
               <h2 className="section-title">乗り換え・制作の流れ（5つのステップ）</h2>
               <p className="section-subtitle">
                 現在のサイトのURLをお送りいただくだけでOK。専門知識がなくてもスムーズに進められます。
               </p>
             </div>
 
-            <div className="row g-3">
+            <div className="row g-4">
               <div className="col-12 col-md-6 col-lg">
                 <div className="flow-step-card">
                   <div className="step-header">
-                    <span className="step-time">初回相談（完全無料）</span>
+                    <span className="step-num">01</span>
+                    <span className="step-time">初回相談（無料）</span>
                   </div>
                   <h3 className="step-title">無料サイト診断 &amp; デモ作成</h3>
                   <p className="step-desc">
@@ -573,6 +556,7 @@ export default function WebServicePage() {
               <div className="col-12 col-md-6 col-lg">
                 <div className="flow-step-card">
                   <div className="step-header">
+                    <span className="step-num">02</span>
                     <span className="step-time">約2〜3日</span>
                   </div>
                   <h3 className="step-title">お見積り・ご提案</h3>
@@ -585,6 +569,7 @@ export default function WebServicePage() {
               <div className="col-12 col-md-6 col-lg">
                 <div className="flow-step-card">
                   <div className="step-header">
+                    <span className="step-num">03</span>
                     <span className="step-time">約1〜2週間</span>
                   </div>
                   <h3 className="step-title">静的化・テスト構築</h3>
@@ -597,6 +582,7 @@ export default function WebServicePage() {
               <div className="col-12 col-md-6 col-lg">
                 <div className="flow-step-card">
                   <div className="step-header">
+                    <span className="step-num">04</span>
                     <span className="step-time">約数日</span>
                   </div>
                   <h3 className="step-title">最終チェック・調整</h3>
@@ -609,6 +595,7 @@ export default function WebServicePage() {
               <div className="col-12 col-md-6 col-lg">
                 <div className="flow-step-card">
                   <div className="step-header">
+                    <span className="step-num">05</span>
                     <span className="step-time">納品後も安心</span>
                   </div>
                   <h3 className="step-title">サーバー切り替え・完了</h3>
@@ -625,80 +612,84 @@ export default function WebServicePage() {
         {/* FAQ SECTION                                                  */}
         {/* ============================================================ */}
         <section className="section-padding faq-section" id="faq">
-          <div className="corp-container">
-            <div className="section-header corp-reveal">
+          <div className="studio-container">
+            <div className="faq-head">
               <h2 className="section-title">よくあるご質問</h2>
               <p className="section-subtitle">
                 WordPressやWixからの乗り換え前によくいただく疑問にお答えします。
               </p>
             </div>
 
-            <div className="row">
-              <div className="col-12 col-lg-10">
-                <div className="faq-card">
-                  <div className="faq-question">
-                    契約前に、実際の表示スピードやデザインを確認することはできますか？
-                  </div>
-                  <p className="faq-answer">
-                    はい、可能です。現在のWebサイトのURLをお送りいただければ、静的化した無料デモサイトを作成してご案内いたします。実際の表示速度やスマートフォンでの見え方に十分ご納得いただいた上でご契約いただけますので、まずはお気軽にご相談ください。
-                  </p>
+            <div className="faq-list">
+              <details className="faq-item" open>
+                <summary className="faq-trigger">
+                  <span>契約前に、実際の表示スピードやデザインを確認することはできますか？</span>
+                  <span className="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div className="faq-answer-wrap">
+                  はい、可能です。現在のWebサイトのURLをお送りいただければ、静的化した無料デモサイトを作成してご案内いたします。実際の表示速度やスマートフォンでの見え方に十分ご納得いただいた上でご契約いただけますので、まずはお気軽にご相談ください。
                 </div>
+              </details>
 
-                <div className="faq-card">
-                  <div className="faq-question">
-                    基本プラン（5万円）の「メールアドレスを公開する形」とはどういう意味ですか？
-                  </div>
-                  <p className="faq-answer">
-                    Webサイト上の入力フォーム（名前・メアド・本文の入力欄）を置かず、「お問い合わせはこちら：info@example.com」のようにリンクやアドレスを記載して、お客様のお使いのメールソフトが直接立ち上がる形式です。Webフォームを設置したい場合は、オプション（＋5万円、月額500円）でAPI転送フォームを追加できます。
-                  </p>
+              <details className="faq-item">
+                <summary className="faq-trigger">
+                  <span>基本プラン（5万円）の「メールアドレスを公開する形」とはどういう意味ですか？</span>
+                  <span className="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div className="faq-answer-wrap">
+                  Webサイト上の入力フォーム（名前・メアド・本文の入力欄）を置かず、「お問い合わせはこちら：info@example.com」のようにリンクやアドレスを記載して、お客様のお使いのメールソフトが直接立ち上がる形式です。Webフォームを設置したい場合は、オプション（＋5万円、月額500円）でAPI転送フォームを追加できます。
                 </div>
+              </details>
 
-                <div className="faq-card">
-                  <div className="faq-question">
-                    「まったく同じデザインを保証するものではない」とはどういうことですか？
-                  </div>
-                  <p className="faq-answer">
-                    何年も前のWordPressやWixには、スマホで崩れやすい古いコードや過剰なアニメーションが含まれていることが多いため、それらを整理して最新のブラウザやスマートフォンで綺麗に表示されるように最適化して移行します。文章や画像、全体の構成はそのまま引き継ぎますのでご安心ください。見た目を完全に刷新したい場合は「オリジナルデザイン（＋10万円）」がおすすめです。
-                  </p>
+              <details className="faq-item">
+                <summary className="faq-trigger">
+                  <span>「まったく同じデザインを保証するものではない」とはどういうことですか？</span>
+                  <span className="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div className="faq-answer-wrap">
+                  何年も前のWordPressやWixには、スマホで崩れやすい古いコードや過剰なアニメーションが含まれていることが多いため、それらを整理して最新のブラウザやスマートフォンで綺麗に表示されるように最適化して移行します。文章や画像、全体の構成はそのまま引き継ぎますのでご安心ください。見た目を完全に刷新したい場合は「オリジナルデザイン（＋10万円）」がおすすめです。
                 </div>
+              </details>
 
-                <div className="faq-card">
-                  <div className="faq-question">
-                    月額0円プランの場合、本当に維持費は一切かからないのですか？
-                  </div>
-                  <p className="faq-answer">
-                    はい、弊社への月額お支払いは0円です。Cloudflare Pagesなどの最新のサーバーレスインフラを利用するため、一般的な規模の企業・店舗サイトであればサーバー代も実質無料です。文言や写真の変更が必要になった時だけ、都度お見積もり（数千円〜）で修正を承ります。定期的に直したい場合は月額500円の保守プランがお得です。
-                  </p>
+              <details className="faq-item">
+                <summary className="faq-trigger">
+                  <span>月額0円プランの場合、本当に維持費は一切かからないのですか？</span>
+                  <span className="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div className="faq-answer-wrap">
+                  はい、弊社への月額お支払いは0円です。Cloudflare Pagesなどの最新のサーバーレスインフラを利用するため、一般的な規模の企業・店舗サイトであればサーバー代も実質無料です。文言や写真の変更が必要になった時だけ、都度お見積もり（数千円〜）で修正を承ります。定期的に直したい場合は月額500円の保守プランがお得です。
                 </div>
+              </details>
 
-                <div className="faq-card">
-                  <div className="faq-question">
-                    WixやJimdo、WordPressで使っている独自ドメインはそのまま引き継げますか？
-                  </div>
-                  <p className="faq-answer">
-                    はい、全く同じドメイン（例: example.com）をそのまま引き継ぐことができます。お名前.comなどのドメイン管理画面の設定を切り替えるだけなので、名刺やパンフレットのURLを変更する必要はありません。切り替え設定も丁寧にサポートします。
-                  </p>
+              <details className="faq-item">
+                <summary className="faq-trigger">
+                  <span>WixやJimdo、WordPressで使っている独自ドメインはそのまま引き継げますか？</span>
+                  <span className="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div className="faq-answer-wrap">
+                  はい、全く同じドメイン（例: example.com）をそのまま引き継ぐことができます。お名前.comなどのドメイン管理画面の設定を切り替えるだけなので、名刺やパンフレットのURLを変更する必要はありません。切り替え設定も丁寧にサポートします。
                 </div>
+              </details>
 
-                <div className="faq-card">
-                  <div className="faq-question">
-                    月額500円プランではどのような修正を依頼できますか？
-                  </div>
-                  <p className="faq-answer">
-                    「営業時間の変更」「定休日の変更」「写真の差し替え」「料金表の数字変更」など、既存固定ページの簡単な文言や画像の修正にいつでも対応いたします。大幅なページ追加やシステム改修、定期的・頻繁なお知らせやブログ記事の新規投稿代行などは対象外となります。
-                  </p>
+              <details className="faq-item">
+                <summary className="faq-trigger">
+                  <span>月額500円プランではどのような修正を依頼できますか？</span>
+                  <span className="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div className="faq-answer-wrap">
+                  「営業時間の変更」「定休日の変更」「写真の差し替え」「料金表の数字変更」など、既存固定ページの簡単な文言や画像の修正にいつでも対応いたします。大幅なページ追加やシステム改修、定期的・頻繁なお知らせやブログ記事の新規投稿代行などは対象外となります。
                 </div>
+              </details>
 
-                <div className="faq-card">
-                  <div className="faq-question">
-                    お知らせやNewsを自分で定期更新したい場合はどうすればいいですか？
-                  </div>
-                  <p className="faq-answer">
-                    オプションの「お知らせ・News定期更新（ヘッドレスCMS連携：＋20万円〜）」をご利用いただくことで、安全な専用管理画面からいつでもスマホやPCで手軽にお知らせ記事を投稿・更新できるようになります。
-                    当サービスでは完全静的配信（フルSSG）を前提としており、記事内のキーワード検索やカテゴリ絞り込み機能の有無（デプロイ時に静的JSONインデックスを生成してブラウザ側で即時検索する仕組み）によってお見積りが変動します。
-                  </p>
+              <details className="faq-item">
+                <summary className="faq-trigger">
+                  <span>お知らせやNewsを自分で定期更新したい場合はどうすればいいですか？</span>
+                  <span className="faq-icon" aria-hidden="true">+</span>
+                </summary>
+                <div className="faq-answer-wrap">
+                  オプションの「お知らせ・News定期更新（ヘッドレスCMS連携：＋20万円〜）」をご利用いただくことで、安全な専用管理画面からいつでもスマホやPCで手軽にお知らせ記事を投稿・更新できるようになります。当サービスでは完全静的配信（フルSSG）を前提としており、記事内のキーワード検索やカテゴリ絞り込み機能の有無（デプロイ時に静的JSONインデックスを生成してブラウザ側で即時検索する仕組み）によってお見積りが変動します。
                 </div>
-              </div>
+              </details>
             </div>
           </div>
         </section>
@@ -707,15 +698,40 @@ export default function WebServicePage() {
         {/* CONTACT SECTION                                              */}
         {/* ============================================================ */}
         <section className="section-padding contact-section" id="contact">
-          <div className="corp-container">
-            <div className="section-header corp-reveal">
-              <h2 className="section-title">現状サイトの無料診断・無料デモ作成のご相談</h2>
-              <p className="section-subtitle">
-                「うちのWordPressを静的化できる？」「実際の表示スピードを見てみたい」など、URLを添えてお気軽にご相談ください。無料デモ作成のご要望も含め、通常24時間以内にエンジニアが直接ご返信します。
-              </p>
-            </div>
+          <div className="studio-container">
+            <div className="contact-split">
+              <div className="contact-aside">
+                <h2 className="section-title">
+                  現状サイトの無料診断・
+                  <br />
+                  無料デモ作成のご相談
+                </h2>
+                <p className="section-subtitle">
+                  「うちのWordPressを静的化できる？」「実際の表示スピードを見てみたい」など、URLを添えてお気軽にご相談ください。
+                </p>
 
-            <div className="contact-container corp-reveal">
+                <div className="contact-points">
+                  <div className="contact-point-item">
+                    <div className="point-title">通常24時間以内にエンジニアが直接返信</div>
+                    <p>
+                      現行サイトの移行可否、削減できる月額固定費の目安、必要なオプション構成を丁寧にお答えします。
+                    </p>
+                  </div>
+                  <div className="contact-point-item">
+                    <div className="point-title">ご契約前の無料デモ作成に対応</div>
+                    <p>
+                      実際の表示速度やスマートフォンでの見え方を事前にご確認いただいた上でご検討いただけます。
+                    </p>
+                  </div>
+                  <div className="contact-point-item">
+                    <div className="point-title">法人手続き・直接メール相談</div>
+                    <p>
+                      秘密保持契約（NDA）や請求書払いにも対応しています。直接のご連絡は info@h2works.xyz までお送りください。
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               <div className="contact-card">
                 <WebServiceContactForm />
               </div>
